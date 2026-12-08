@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契約工資從零開始</title>
+<meta name="description" content="契約工資模型（HT6）的入門複習：工資先簽約、EAS(K) 比 EAS(C) 平、重疊契約、政策含意，附互動圖、小測驗和題庫逐題解說。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<nav class="sch" aria-label="學派"><span>學派</span><a href="index.html">新興古典</a><a href="contract.html" aria-current="page">契約工資</a><a href="rbc.html">RBC</a><a href="new-keynesian.html">新凱因斯</a></nav>
+
+<header class="hero">
+<h1>契約工資模型，從零開始</h1>
+<p class="lead">整章只講一件事：<b>工資用契約先簽好，簽完就不能改。物價一變，就業和產出就跟著變；連大家料得到的政策，只要在簽約後才宣布，也一樣有效。</b>講義 HT6 把它叫做「新凱因斯版」的理性預期模型。最後三站是<a href="#lv1">題目</a>：題庫的 2 題選擇、6 題計算，加上講義練習，由簡到難逐題講。</p>
+<div class="sign"><span>同一件事</span>簽完約之後，物價意外上漲 10%</div>
+<div class="fork">
+ <article class="out" style="--c:var(--bl)">
+  <h3>新興古典：工資隨時調</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"><i style="--w:83%"></i></div><b>+10%</b></div>
+   <div class="bar"><span>名目工資 W</span><div class="trk"><i style="--w:42%"></i></div><b>+5%</b></div>
+   <div class="bar"><span>實質工資 W/P</span><div class="trk"><i class="neg" style="--w:42%"></i></div><b>−5%</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"><i style="--w:17%"></i></div><b>+2%</b></div>
+  </div>
+  <p>W 跟著漲一部分，實質工資只降一點，產出只多一點。</p>
+ </article>
+ <article class="out" style="--c:var(--rd)">
+  <h3>契約工資：W 鎖在 W₀</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"><i style="--w:83%"></i></div><b>+10%</b></div>
+   <div class="bar"><span>名目工資 W</span><div class="trk"></div><b>不變</b></div>
+   <div class="bar"><span>實質工資 W/P</span><div class="trk"><i class="neg" style="--w:83%"></i></div><b>−10%</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"><i style="--w:33%"></i></div><b>+4%</b></div>
+  </div>
+  <p>W 不能動，實質工資降更多 → 老闆多請更多人 → 產出變動更大。</p>
+ </article>
+</div>
+<p class="s note">示意數字。「變動更大」就是第 4 站的 EAS(K) 比較平。</p>
+</header>
+
+<nav class="route" aria-label="學習路線">
+<div class="scroll"><ol>
+ <li class="g" data-g="基礎"><a href="#s1"><i>1</i><span>工資先簽約</span></a></li>
+ <li class="g"><a href="#s2"><i>2</i><span>怎麼訂 W₀</span></a></li>
+ <li class="b" data-g="模型"><a href="#s3"><i>3</i><span>就業看老闆</span></a></li>
+ <li class="b"><a href="#s4"><i>4</i><span>EAS(K) 較平</span></a></li>
+ <li class="b"><a href="#s5"><i>5</i><span>重疊契約</span></a></li>
+ <li class="b"><a href="#s6"><i>6</i><span>算新約 xₜ</span></a></li>
+ <li class="r" data-g="結論"><a href="#s7"><i>7</i><span>政策效果</span></a></li>
+ <li class="a" data-g="測驗"><a href="#quiz"><i>測</i><span>小測驗</span></a></li>
+ <li class="v" data-g="題目"><a href="#lv1"><i>觀</i><span>觀念題</span></a></li>
+ <li class="v"><a href="#lv2"><i>算</i><span>計算題</span></a></li>
+ <li class="v"><a href="#lv3"><i>論</i><span>申論題</span></a></li>
+</ol></div>
+</nav>
+
+<main>
+<section class="stop g" id="s1">
+ <div class="dot">1</div>
+ <div class="txt">
+  <h2>工資先簽約，簽完就不能改</h2>
+  <p>新興古典假設工資<b>隨時調整</b>，勞動市場每期都結清。契約工資模型說：現實中工資是<b>用契約先簽好</b>的，契約期間有新消息也不能改。</p>
+  <p>所以工資黏住，不是什麼神秘的僵固，而是<b>契約</b>造成的。</p>
+  <p class="key">兩派只差在勞動市場：W 能不能隨時調。AD 那一半完全一樣。</p>
+ </div>
+ <figure class="pic">
+  <h3>五個假設（講義第 1 節）</h3>
+  <ol class="steps">
+   <li><b>先訂工資</b><span class="s">還不知道實際的勞動供需，就先把 W 訂好。</span></li>
+   <li><b>W₀ 讓「預期的」供需相等</b><span class="s">簽約時照預期物價算，整個契約期間不變。</span></li>
+   <li><b>實際就業 = 勞動需求</b><span class="s">簽完約，老闆要請多少人就請多少人（需求說了算）。</span></li>
+   <li><b>契約比衝擊長</b><span class="s">中途有衝擊或新政策，也改不了已經簽的約。</span></li>
+   <li><b>契約交錯（重疊）</b><span class="s">不是所有人同一天簽，第 5 站會講。</span></li>
+  </ol>
+ </figure>
+</section>
+
+<section class="stop g" id="s2">
+ <div class="dot">2</div>
+ <div class="txt">
+  <h2>W₀ 怎麼訂：用「預期」的供需</h2>
+  <p>簽約時還不知道今年物價，只能先猜 P<sup>e</sup> = P₀。照這個猜測，讓預期的 n<sup>d</sup> 和 n<sup>s</sup> 相等，交點的工資就是契約工資 <b>W₀</b>。</p>
+  <p class="s">右邊的例子：n<sup>d</sup> = 18 − 2(W − P)、n<sup>s</sup> = 14 + 2(W − P<sup>e</sup>)、P₀ = 20。</p>
+  <p class="key">簽約：令 n<sup>d</sup>(P₀) = n<sup>s</sup>(P₀) 解出 W₀，之後 W 就鎖在 W₀。</p>
+ </div>
+ <figure class="pic">
+  <ol class="steps">
+   <li><b>P 和 P<sup>e</sup> 都用 20 代入</b><span class="f">18 − 2(W − 20) = 14 + 2(W − 20)</span></li>
+   <li><b>把 (W − 20) 當成一個未知數</b><span class="f">18 − 14 = 4(W − 20) → W − 20 = 1</span></li>
+   <li><b>得到契約工資</b><span class="f">W₀ = 21</span></li>
+   <li><b>預期的就業</b><span class="f">n* = 18 − 2 × 1 = 16</span></li>
+  </ol>
+  <p class="ans">W₀ = 21，預期就業 n* = 16</p>
+  <p class="s">快速公式：W₀ − P₀ = (18 − 14) ÷ (2 + 2) = 1（常數相減 ÷ 係數相加）。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s3">
+ <div class="dot">3</div>
+ <div class="txt">
+  <h2>簽完約：就業看老闆</h2>
+  <p>物價揭曉為 P<sup>a</sup>。老闆的 n<sup>d</sup> 跟著移動，但 W 鎖在 W₀，所以沿著 W₀ 那條線，<b>老闆要請多少就是多少</b>（點 K）。</p>
+  <p>如果是新興古典，W 會跟著調，就業只走到點 C。拉拉看圖上的拉桿。</p>
+  <p class="key">P<sup>a</sup> &gt; P₀ → W/P 下降 → 多請人；P<sup>a</sup> &lt; P₀ → W/P 上升 → 少請人。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="pa3"><span>實際物價 Pᵃ</span><input id="pa3" type="range" min="16" max="24" step="1" value="24"><output id="pa3o" for="pa3">24</output></label>
+  <div class="fig"><svg id="lab" role="img" aria-label="勞動市場圖：W 鎖在 W₀，比較契約工資的 K 點和新興古典的 C 點"></svg></div>
+  <div class="read">
+   <div><span>契約 n(K)</span><b id="r3K">24</b></div>
+   <div><span>新興古典 n(C)</span><b id="r3C">20</b></div>
+   <div><span>預期 n*</span><b>16</b></div>
+   <div><span>契約工資 W₀</span><b>21</b></div>
+  </div>
+  <p class="say" id="say3"></p>
+ </figure>
+</section>
+
+<section class="stop b" id="s4">
+ <div class="dot">4</div>
+ <div class="txt">
+  <h2>EAS(K) 比 EAS(C) 平</h2>
+  <p>把第 3 站每個 P<sup>a</sup> 的就業代進生產函數 Y = 100 + 80n，畫在 P–Y 圖上：</p>
+  <ul>
+   <li><b>EAS(K)</b>：契約工資，W 不動。</li>
+   <li><b>EAS(C)</b>：新興古典，W 會調一部分。</li>
+  </ul>
+  <p>兩條線都穿過 (Y*, P₀)：猜對就沒事。猜錯時，契約工資的產出變動<b>更大</b>，所以線<b>更平</b>。</p>
+  <p class="key">EAS(K) 較平：W 鎖住，物價變動全部變成就業變動。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="pa4"><span>實際物價 Pᵃ</span><input id="pa4" type="range" min="16" max="24" step="1" value="17"><output id="pa4o" for="pa4">17</output></label>
+  <div class="fig"><svg id="eas" role="img" aria-label="P–Y 圖：EAS(K)、EAS(C) 和垂直的 AS"></svg></div>
+  <div class="read">
+   <div><span>契約 Y(K)</span><b id="r4K"></b></div>
+   <div><span>新興古典 Y(C)</span><b id="r4C"></b></div>
+   <div><span>Y(K) − Y*</span><b id="r4dK"></b></div>
+   <div><span>Y(C) − Y*</span><b id="r4dC"></b></div>
+  </div>
+  <p class="s note">數字和第 3 站、題庫第 9 題同一組：Y* = 1380。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s5">
+ <div class="dot">5</div>
+ <div class="txt">
+  <h2>重疊契約：工資慢慢調</h2>
+  <p>假設每份約簽 2 年，一半的人單數年簽、一半雙數年簽。所以每年只有一半的人能改工資。</p>
+  <p>今年的平均工資 = 今年新約和去年舊約的平均：</p>
+  <span class="f">Wₜ = ½(xₜ + xₜ₋₁)</span>
+  <p>新約又不想和另一半人的工資差太多 → 衝擊來了，工資只能一年一年慢慢調。</p>
+  <p class="key">工資慢慢調 → 就業、產出也慢慢調：衝擊的影響會拖好幾期。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="ovTabs" role="group" aria-label="簽約方式">
+   <button type="button" data-k="sync" aria-pressed="false">大家同一天簽</button>
+   <button type="button" data-k="stag" aria-pressed="true">交錯簽（重疊契約）</button>
+  </div>
+  <div class="fig"><svg id="ov" role="img" aria-label="工資隨年份的變化：各組契約和平均工資"></svg></div>
+  <div class="lg"><span><i style="--c:var(--bl)"></i>A 組的約</span><span><i style="--c:var(--am)"></i>B 組的約</span><span><i style="--c:var(--rd)"></i>平均工資 Wₜ</span></div>
+  <div class="say" id="ovSay">
+   <p data-s="sync">第 1 年央行緊縮，新水準是 90。大家同一天重簽 → 工資馬上降到 90，一次到位。</p>
+   <p data-s="stag">第 1 年只有 A 組重簽，B 組還鎖在 100。A 組不想差太多，只降到 95 → 平均 97.5。第 2 年換 B 組參考 A 組……平均工資 100 → 97.5 → 93.8 → 91.9 → 90.9，慢慢降。</p>
+  </div>
+  <p class="s note">示意：每份新約都只往新水準 90 走一半。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s6">
+ <div class="dot">6</div>
+ <div class="txt">
+  <h2>算新約 xₜ：往回看＋往前看</h2>
+  <p>講義的設定式：新約看「今年和明年的平均工資」，再看「今年和明年的失業」。</p>
+  <span class="f">xₜ = ½(Wₜ + Wₜ₊₁) − (c/2)[(uₜ − u*) + (uₜ₊₁ − u*)]</span>
+  <p>把 Wₜ = ½(xₜ + xₜ₋₁)、Wₜ₊₁ = ½(xₜ₊₁ + xₜ) 代進去整理，得到<b>考試用的化簡式</b>：</p>
+  <span class="f">xₜ = ½(xₜ₋₁ + xₜ₊₁) − c[(uₜ − u*) + (uₜ₊₁ − u*)]</span>
+  <ul>
+   <li><b>xₜ₋₁</b> 去年的約：往回看。</li>
+   <li><b>xₜ₊₁</b> 明年的約：往前看（預期）。</li>
+   <li><b>uₜ、uₜ₊₁</b> 比 u* 高 → 工作難找 → 新約壓低。</li>
+  </ul>
+  <p class="key">化簡式背起來：括號外是 c，不是 c/2。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="xa"><span>xₜ₋₁ 去年的約</span><input id="xa" type="range" min="90" max="120" step="2" value="100"><output for="xa">100</output></label>
+  <label class="sl" for="xb"><span>xₜ₊₁ 明年的約</span><input id="xb" type="range" min="90" max="120" step="2" value="104"><output for="xb">104</output></label>
+  <label class="sl" for="ua"><span>uₜ 今年失業率</span><input id="ua" type="range" min="2" max="9" step="1" value="6"><output for="ua">6</output></label>
+  <label class="sl" for="ub"><span>uₜ₊₁ 明年失業率</span><input id="ub" type="range" min="2" max="9" step="1" value="7"><output for="ub">7</output></label>
+  <p class="s">固定 u* = 5、c = 2。拉動看看哪一項讓 xₜ 變大、變小。</p>
+  <span class="f" id="xf1"></span>
+  <span class="f" id="xf2"></span>
+  <p class="ans" id="xans"></p>
+ </figure>
+</section>
+
+<section class="stop r" id="s7">
+ <div class="dot">7</div>
+ <div class="txt">
+  <h2>政策：料得到的也可能有效</h2>
+  <p>新興古典說料得到的政策沒用。契約工資模型說：<b>要看大家知道的時候，約簽了沒</b>。</p>
+  <ul>
+   <li>簽約前就知道 → 簽約時就算進去 → 只有物價變。</li>
+   <li>簽約後才知道 → 知道也改不了 → 就業、產出會變，而且拖好幾期。</li>
+  </ul>
+  <p>Friedman（《選擇的自由》）的建議：要降通膨，就<b>慢慢降、事先宣布、說到做到</b>，讓大家有時間改契約。</p>
+  <p class="key">料得到的政策也有效，只要知道的時候，約已經簽了。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="polTabs" role="group" aria-label="政策情境">
+   <button type="button" data-k="pre" aria-pressed="false">簽約前就宣布</button>
+   <button type="button" data-k="post" aria-pressed="true">簽約後才宣布</button>
+   <button type="button" data-k="grad" aria-pressed="false">慢慢降＋事先宣布</button>
+  </div>
+  <div class="fig"><svg id="pol" role="img" aria-label="緊縮政策之後產出隨年份的變化"></svg></div>
+  <div class="say" id="polSay">
+   <p data-s="pre">緊縮在簽約前就宣布：新約直接把較低的物價算進去，W 跟著降 → 實質工資不變 → 產出不變（和新興古典一樣）。</p>
+   <p data-s="post">大家都知道，但約已經簽了：P 降、W 降不下來 → 實質工資變高 → 少請人，產出下降；要等契約一批批重簽，才慢慢回到 Y*。</p>
+   <p data-s="grad">慢慢降、事先宣布、說到做到：大家來得及在新約裡調整，產出只小幅下降。</p>
+  </div>
+  <p class="s note">示意圖，重點是形狀。</p>
+ </figure>
+ <div class="wide">
+  <h3>新興古典 vs 契約工資，一張表</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>新興古典</th><th>契約工資</th></tr></thead>
+   <tbody>
+    <tr><th>名目工資 W</th><td>隨時調，勞動市場結清</td><td>契約期間鎖在 W₀</td></tr>
+    <tr><th>實際就業</th><td>n<sup>d</sup> = n<sup>s</sup> 的交點</td><td>由勞動需求決定</td></tr>
+    <tr><th>EAS</th><td>EAS(C)，較陡</td><td>EAS(K)，較平</td></tr>
+    <tr><th>一次衝擊</th><td>只影響當期</td><td>拖好幾期（重疊契約）</td></tr>
+    <tr><th>料得到的政策</th><td>沒有實質效果</td><td>簽約後才宣布就有效</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="stop a" id="quiz">
+ <div class="dot">測</div>
+ <div class="txt wide">
+  <h2>暖身：6 題小測驗</h2>
+  <p><span id="score">每題點一個答案</span>　<button type="button" class="btn ghost" id="redo">重做</button></p>
+ </div>
+ <div class="quiz wide">
+  <div class="q" data-a="1"><p>1. 簽完約後物價意外上漲，名目工資 W 會？</p><div class="opts"><button type="button">跟著漲</button><button type="button">不變</button><button type="button">下降</button></div><p class="why" hidden>W 被契約鎖在 W₀，要等下次簽約才能改。</p></div>
+  <div class="q" data-a="1"><p>2. 契約期間，實際就業量由誰決定？</p><div class="opts"><button type="button">勞動供給</button><button type="button">勞動需求</button><button type="button">政府</button></div><p class="why" hidden>工資定了以後，老闆要請多少人就請多少人。</p></div>
+  <div class="q" data-a="0"><p>3. 契約工資 W₀ 是讓什麼相等？</p><div class="opts"><button type="button">預期的 nᵈ 和 nˢ</button><button type="button">實際的 nᵈ 和 nˢ</button></div><p class="why" hidden>簽約時只知道預期物價 P₀，只能讓「預期的」供需相等。</p></div>
+  <div class="q" data-a="1"><p>4. 和新興古典的 EAS(C) 比，EAS(K)？</p><div class="opts"><button type="button">比較陡</button><button type="button">比較平</button><button type="button">一樣</button></div><p class="why" hidden>W 不能動，物價變動全變成就業變動 → 產出變動更大 → 較平。</p></div>
+  <div class="q" data-a="1"><p>5. 大家都料到的緊縮政策，簽約之後才宣布。產出會？</p><div class="opts"><button type="button">不變</button><button type="button">暫時下降</button></div><p class="why" hidden>知道了也改不了已經簽的約 → W 降不下來 → 就業、產出下降。</p></div>
+  <div class="q" data-a="1"><p>6. 契約交錯（重疊）簽，工資會？</p><div class="opts"><button type="button">一次調整到位</button><button type="button">一年一年慢慢調</button></div><p class="why" hidden>每年只有一半的人重簽，還要參考另一半的舊約。</p></div>
+ </div>
+</section>
+
+<section class="stop v" id="lv1">
+ <div class="dot">觀</div>
+ <div class="txt wide">
+  <h2>題目第 1 級：觀念題</h2>
+  <p>題庫裡契約工資的題目，由簡到難分三級。選擇題先選再看解說；申論題先想 3 個重點，再打開對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 2</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q1">
+   <div class="qm"><b>1</b><span>講義觀念</span><a href="#s1">複習第 1 站</a></div>
+   <p class="qt">契約工資模型和新興古典，差在哪裡？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>一樣</b>：都用理性預期，AD 那一半的分析也一樣。</li>
+     <li><b>差在勞動市場</b>，也就是 EAS 怎麼推。</li>
+     <li><b>新興古典</b>：W 隨時調，勞動市場每期結清。</li>
+     <li><b>契約工資</b>：W 在簽約時訂好，契約期間不改；實際就業由勞動需求決定。</li>
+     <li>工資黏住不是神秘的僵固，是因為有契約。</li>
+    </ul>
+    <p class="key">差別只有一個：W 能不能隨時調。</p>
+   </details>
+  </article>
+  <article class="qa" id="q2">
+   <div class="qm"><b>2</b><span>題庫選擇 7</span><a href="#s4">複習第 4 站</a></div>
+   <p class="qt">比較契約工資模型的 EAS(K) 和新興古典的 EAS(C)，哪個敘述正確？</p>
+   <div class="opts" data-a="2">
+    <button type="button">A　EAS(K) 比較陡，因為契約工資調整更快</button>
+    <button type="button">B　EAS(K) 和 EAS(C) 完全重合</button>
+    <button type="button">C　EAS(K) 比較平，因為 W 鎖在 W₀，物價變動全由勞動需求吸收</button>
+    <button type="button">D　EAS(K) 是垂直線</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 C。</b>P<sup>a</sup> &gt; P₀ 時，新興古典的 W 會漲一部分；契約的 W 不能漲 → 實質工資降更多 → 多請更多人 → 產出變動更大 → EAS(K) 較平。</p>
+    <ul class="ex">
+     <li><b>A</b> 方向反了：契約工資是「不能調」。</li>
+     <li><b>B</b> 只在 P = P₀ 那一點相交。</li>
+     <li><b>D</b> 垂直的是完全預知的古典 AS。</li>
+    </ul>
+    <p class="key">W 鎖住 → 產出反應更大 → EAS(K) 較平。</p>
+   </details>
+  </article>
+  <article class="qa" id="q3">
+   <div class="qm"><b>3</b><span>講義觀念</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">為什麼工資契約是交錯（重疊）簽的，不是大家同一天簽？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>分散的經濟（例如美國）：廠商和工人自己決定什麼時候調薪，不會約好同一天。</li>
+     <li>如果大家同時簽，又沒人統一指揮，誰都不知道別人會給多少，不知道該調多少。</li>
+     <li>交錯簽：可以參考別人剛簽好的工資，等於多了資訊。</li>
+    </ul>
+    <p class="key">交錯簽 = 看得到別人的工資，對分散的經濟比較好。</p>
+   </details>
+  </article>
+  <article class="qa" id="q4">
+   <div class="qm"><b>4</b><span>題庫選擇 8</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">重疊契約模型 xₜ = ½(xₜ₋₁ + xₜ₊₁) − c[(uₜ − u*) + (uₜ₊₁ − u*)] 中，為什麼就算理性預期，「料得到的政策」仍有實質效果？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　勞工看不懂央行的政策規則</button>
+    <button type="button">B　只要政策的消息出現在契約簽好之後，已簽的約就沒辦法馬上改</button>
+    <button type="button">C　所有勞工都在同一天重簽</button>
+    <button type="button">D　模型假設物價完全固定</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>大家都知道新政策，但約已經簽了，W 改不了 → 實質工資、就業、產出都會變。舊約 xₜ₋₁ 還會影響新約，效果拖好幾期。</p>
+    <ul class="ex">
+     <li><b>A</b> 理性預期下大家看得懂，問題是「來不及改」。</li>
+     <li><b>C</b> 剛好相反：是交錯簽。</li>
+     <li><b>D</b> 物價會變，被鎖住的是工資。</li>
+    </ul>
+    <p class="key">料得到也有效：只要知道的時候，約已經簽了。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v" id="lv2">
+ <div class="dot">算</div>
+ <div class="txt wide">
+  <h2>第 2 級：計算題</h2>
+  <p>題庫的計算只有兩種：契約工資（三步）和重疊契約（套化簡式）。先自己算、填答案，卡住再看步驟。</p>
+  <ul class="box tips">
+   <li><b>招式 1</b>　簽約：P、P<sup>e</sup> 都用 P₀，令 n<sup>d</sup> = n<sup>s</sup>，把 (W − P₀) 當一個未知數 → W₀。</li>
+   <li><b>招式 2</b>　契約期間：W 固定在 W₀，把實際的 P<sup>a</sup> 代進 n<sup>d</sup> → n(K) → Y(K)。</li>
+   <li><b>招式 3</b>　重疊契約用化簡式 xₜ = ½(xₜ₋₁ + xₜ₊₁) − c[缺口和]；問 Wₜ 再算 ½(xₜ + xₜ₋₁)。</li>
+  </ul>
+  <p class="s">「原題」連結可以到原網站做同一題。</p>
+  <div class="qbar"><output class="qsc">答對 0 / 6（計算題）</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q5">
+   <div class="qm"><b>5</b><span>計算・契約工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#contract-100B" target="_blank" rel="noopener">原題 #contract-100B ↗</a></div>
+   <p class="qt">簽約時預期 P₀ = 20，依「預期的勞動供需相等」訂契約工資。求 W₀。</p>
+   <span class="f">Y = 100 + 70n<br>nᵈ = 24 − 2(W − P)<br>nˢ = 16 + 2(W − Pᵉ)<br>事後實際 Pᵃ = 24</span>
+   <form class="chk" data-ans="22" data-hint="簽約時 P、Pᵉ 都用 20，令 nᵈ = nˢ。"><input aria-label="第 5 題的答案" placeholder="W₀ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>簽約時只知道 P₀ = 20</b><span class="s">P、Pᵉ 都換成 20。Pᵃ = 24 是簽約後才知道的，這題用不到。</span></li>
+     <li><b>令 nᵈ = nˢ</b><span class="f">24 − 2(W − 20) = 16 + 2(W − 20)</span></li>
+     <li><b>把 (W − 20) 當一個未知數</b><span class="f">24 − 16 = 4(W − 20)<br>W − 20 = 2</span></li>
+    </ol>
+    <p class="ans">W₀ = 22</p>
+    <p class="s">延伸：W 鎖在 22，代入 Pᵃ = 24 → n(K) = 24 − 2(22 − 24) = 28，比預期的 n* = 20 多。</p>
+    <p class="key">W₀ 只看簽約時的預期，和事後的 Pᵃ 無關。</p>
+   </details>
+  </article>
+  <article class="qa" id="q6">
+   <div class="qm"><b>6</b><span>計算・重疊契約</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#overlap-1012" target="_blank" rel="noopener">原題 #overlap-1012 ↗</a></div>
+   <p class="qt">兩年期重疊契約。求今年新簽的契約工資 xₜ。</p>
+   <span class="f">xₜ₋₁ = 104，預期 xₜ₊₁ = 104<br>u* = 6，uₜ = 5，預期 uₜ₊₁ = 8<br>c = 2</span>
+   <form class="chk" data-ans="102" data-hint="用化簡式 xₜ = ½(xₜ₋₁ + xₜ₊₁) − c[(uₜ − u*) + (uₜ₊₁ − u*)]。"><input aria-label="第 6 題的答案" placeholder="xₜ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>用化簡式（第 6 站）</b><span class="f">xₜ = ½(xₜ₋₁ + xₜ₊₁) − c[(uₜ − u*) + (uₜ₊₁ − u*)]</span></li>
+     <li><b>往回看＋往前看</b><span class="f">½(104 + 104) = 104</span></li>
+     <li><b>兩年的失業缺口加起來</b><span class="f">(5 − 6) + (8 − 6) = −1 + 2 = 1</span></li>
+     <li><b>相減</b><span class="f">xₜ = 104 − 2 × 1 = 102</span></li>
+    </ol>
+    <p class="ans">xₜ = 102</p>
+    <p class="s">順便：今年平均工資 Wₜ = ½(102 + 104) = 103。</p>
+    <p class="key">失業高於 u* → 新約壓低；低於 u* → 新約拉高。</p>
+   </details>
+  </article>
+  <article class="qa" id="q7">
+   <div class="qm"><b>7</b><span>計算・契約工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#contract-1037" target="_blank" rel="noopener">原題 #contract-1037 ↗</a></div>
+   <p class="qt">簽約時預期 P₀ = 20，簽約後實際物價 Pᵃ = 32，就業由需求決定。求契約工資下的實際就業 n(K)。</p>
+   <span class="f">Y = 100 + 60n<br>nᵈ = 22 − 3(W − P)<br>nˢ = 16 + 3(W − Pᵉ)</span>
+   <form class="chk" data-ans="55" data-hint="先用 P₀ = 20 求 W₀，再把 W₀ 和 Pᵃ = 32 代進 nᵈ。"><input aria-label="第 7 題的答案" placeholder="n(K) = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>先求 W₀（P、Pᵉ 都用 20）</b><span class="f">22 − 3(W − 20) = 16 + 3(W − 20)<br>6 = 6(W − 20) → W₀ = 21</span></li>
+     <li><b>W 鎖在 21，代入 Pᵃ = 32</b><span class="f">n(K) = 22 − 3(21 − 32)<br>= 22 − 3 × (−11) = 22 + 33</span></li>
+    </ol>
+    <p class="ans">n(K) = 55</p>
+    <p class="s">對照：預期 n* = 19；新興古典的 W 會漲到 27，n(C) = 37。契約多了 36 人，新興古典只多 18 人。</p>
+    <p class="key">物價意外上漲 → W 不能漲 → 實質工資下降 → 多請人。</p>
+   </details>
+  </article>
+  <article class="qa" id="q8">
+   <div class="qm"><b>8</b><span>計算・重疊契約</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#overlap-1054" target="_blank" rel="noopener">原題 #overlap-1054 ↗</a></div>
+   <p class="qt">兩年期重疊契約。求今年新簽的契約工資 xₜ。</p>
+   <span class="f">xₜ₋₁ = 100，預期 xₜ₊₁ = 112<br>u* = 5，uₜ = 8，預期 uₜ₊₁ = 7<br>c = 2</span>
+   <form class="chk" data-ans="96" data-hint="先算 ½(100 + 112)，再算兩年的失業缺口和。"><input aria-label="第 8 題的答案" placeholder="xₜ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>往回看＋往前看</b><span class="f">½(100 + 112) = 106</span></li>
+     <li><b>兩年的失業缺口加起來</b><span class="f">(8 − 5) + (7 − 5) = 3 + 2 = 5</span></li>
+     <li><b>相減</b><span class="f">xₜ = 106 − 2 × 5 = 96</span></li>
+    </ol>
+    <p class="ans">xₜ = 96</p>
+    <p class="s">順便：Wₜ = ½(96 + 100) = 98。</p>
+    <p class="key">今年、明年失業都偏高 → 新約被壓低很多。</p>
+   </details>
+  </article>
+  <article class="qa" id="q9">
+   <div class="qm"><b>9</b><span>計算・契約工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#contract-1061" target="_blank" rel="noopener">原題 #contract-1061 ↗</a></div>
+   <p class="qt">簽約時預期 P₀ = 20，簽約後實際物價 Pᵃ = 16，就業由需求決定。求契約工資下的實際產出 Y(K)。</p>
+   <span class="f">Y = 100 + 80n<br>nᵈ = 18 − 2(W − P)<br>nˢ = 14 + 2(W − Pᵉ)</span>
+   <form class="chk" data-ans="740" data-hint="三步：求 W₀ → 代 Pᵃ 求 n(K) → 代入生產函數。"><input aria-label="第 9 題的答案" placeholder="Y(K) = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>求 W₀</b><span class="f">18 − 2(W − 20) = 14 + 2(W − 20)<br>4 = 4(W − 20) → W₀ = 21</span></li>
+     <li><b>代入 Pᵃ = 16 求就業</b><span class="f">n(K) = 18 − 2(21 − 16) = 18 − 10 = 8</span></li>
+     <li><b>代入生產函數</b><span class="f">Y(K) = 100 + 80 × 8 = 740</span></li>
+    </ol>
+    <p class="ans">Y(K) = 740</p>
+    <p class="s">對照：Y* = 100 + 80 × 16 = 1380；新興古典的 W 降到 19，n(C) = 12，Y(C) = 1060。契約少了 640，新興古典只少 320 → EAS(K) 較平。</p>
+    <p class="key">物價意外下跌 → W 降不下來 → 實質工資變高 → 少請人、產出大減。</p>
+   </details>
+  </article>
+  <article class="qa" id="q10">
+   <div class="qm"><b>10</b><span>計算・重疊契約</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#overlap-1007" target="_blank" rel="noopener">原題 #overlap-1007 ↗</a></div>
+   <p class="qt">兩年期重疊契約。求今年全體的平均工資 Wₜ。</p>
+   <span class="f">xₜ₋₁ = 104，預期 xₜ₊₁ = 116<br>u* = 5，uₜ = 7，預期 uₜ₊₁ = 4<br>c = 2</span>
+   <form class="chk" data-ans="106" data-hint="先算 xₜ，再算 Wₜ = ½(xₜ + xₜ₋₁)。"><input aria-label="第 10 題的答案" placeholder="Wₜ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>先算新約 xₜ</b><span class="f">½(104 + 116) = 110<br>(7 − 5) + (4 − 5) = 2 − 1 = 1<br>xₜ = 110 − 2 × 1 = 108</span></li>
+     <li><b>今年有兩批約：新約 xₜ 和去年的 xₜ₋₁</b><span class="f">Wₜ = ½(108 + 104)</span></li>
+    </ol>
+    <p class="ans">Wₜ = 106</p>
+    <p class="key">平均工資 = 新約和舊約的平均，所以舊約會拖住工資。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v end" id="lv3">
+ <div class="dot">論</div>
+ <div class="txt wide">
+  <h2>第 3 級：申論題</h2>
+  <p>不用寫很長：寫 3 個重點，最後一句結論。先自己想，再打開「得分重點」對照。</p>
+  <div class="qbar"><output class="qsc"></output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q11">
+   <div class="qm"><b>11</b><span>講義練習</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">說明 xₜ 的式子哪部分「往回看」、哪部分「往前看」；如果大家預期明年失業率上升，今年簽的工資會怎樣？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>往回看</b>：xₜ₋₁，去年簽、今年還有效的舊約。新約不想和它差太多。</li>
+     <li><b>往前看</b>：xₜ₊₁，明年別人會簽的約（預期）。今年的約會用到明年，要跟明年的工資比。</li>
+     <li><b>失業</b>：uₜ、uₜ₊₁ 高於 u* → 工作難找 → 新約壓低，c 越大壓越多。</li>
+     <li><b>預期明年失業上升</b> → (uₜ₊₁ − u*) 變大 → 今年的 xₜ 就先降。</li>
+    </ul>
+    <p class="key">今年的工資同時看去年、明年和失業。</p>
+   </details>
+  </article>
+  <article class="qa" id="q12">
+   <div class="qm"><b>12</b><span>講義圖形</span><a href="#s4">複習第 4 站</a></div>
+   <p class="qt">用四個圖（勞動市場、生產函數、45° 線、P–Y 圖）推出 EAS(K)，並說明為什麼比 EAS(C) 平。</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>勞動市場</b>：用 Pᵉ = P₀ 的 nᵈ、nˢ 交點訂出 W₀ 和 n*。</li>
+     <li><b>Pᵃ = P₁ &gt; P₀</b>：nᵈ 右移，W 卡在 W₀ → 沿著 W₀ 走到 n₁ → 生產函數 → y₁。Pᵃ = P₂ &lt; P₀ → n₂ → y₂。</li>
+     <li><b>45° 線</b>把 y 搬到 P–Y 圖，連起 (y₂, P₂)、(y*, P₀)、(y₁, P₁) → EAS(K)。</li>
+     <li><b>比較</b>：新興古典的 W 會調一部分 → n 變得少 → EAS(C) 較陡。</li>
+    </ul>
+    <p class="key">三個點連起來就是 EAS(K)；W 不動 → 較平。</p>
+   </details>
+  </article>
+  <article class="qa" id="q13">
+   <div class="qm"><b>13</b><span>講義觀念</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">重疊契約下，為什麼一次猜錯或一次衝擊，影響會拖很多期？Friedman 主張怎麼降通膨？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>工資有往回看的部分：今年的工資和去年的工資有關（自我相關）。</li>
+     <li>就業看實質工資 → n、y 也跟著慢慢調，一樣有自我相關。</li>
+     <li>去年猜錯的物價會留在 xₜ₋₁ 裡，一路傳到以後的工資。</li>
+     <li><b>Friedman</b>：慢慢降、事先宣布、說到做到，讓大家有時間改契約，減少失業和產出損失。</li>
+    </ul>
+    <p class="key">工資慢慢調 → 產出慢慢調；降通膨要循序漸進、讓人相信。</p>
+   </details>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <p>依 HT6 講義的觀念重新寫成的簡短解說（不含講義原文）｜題目取自原網站的實戰題庫｜2026-12-09</p>
+ <p>其他學派：<a href="index.html">新興古典</a>・<a href="rbc.html">RBC</a>・<a href="new-keynesian.html">新凱因斯</a>｜更完整的版本：<a href="https://ethan78855-code.github.io/macro-modern-schools/contractual-keynesian.html">原本的契約工資網頁</a>・<a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html">實戰題庫</a></p>
+</footer>
+
+<script src="kit.js"></script>
+<script>
+{
+const { $, $$, fmt, chart, curve, guide, point, poly, tick, tabs } = K;
+const m = v => fmt(v).replace('-', '−');
+
+/* ---------- station 3: W locked at W0, employment read off labour demand ---------- */
+const W0 = 21, nd = P => n => P + (18 - n) / 2, ns = n => 13 + n / 2;
+const nK = P => 2 * P - 24, nC = P => P - 4, wC = P => 11 + P / 2;
+const labC = chart($('#lab'), { x: [0, 28], y: [10, 30], xl: 'n', yl: 'W', mr: [66, 40], st: 24, paint(g, P) {
+  const L = (a, b) => g.nar ? b : a, same = P === 20;
+  let c = curve(g, () => W0, 'as dash', 'W₀') + curve(g, ns, 'ns', 'nˢ');
+  if (!same) c += curve(g, nd(20), 'nd old', L('nᵈ(P₀)', 'nᵈ₀'));
+  c += curve(g, nd(P), 'nd', same ? L('nᵈ(P₀)', 'nᵈ₀') : L('nᵈ(Pᵃ)', 'nᵈ₁'));
+  let gd, p;
+  if (same) {
+    gd = guide(g, 16, W0);
+    p = point(g, 16, W0, 'A', { dx: 0, dy: -12, a: 'middle' });
+    tick(g, 'x', 16, 'n*');
+  } else {
+    const k = nK(P), cn = nC(P), cw = wC(P);
+    gd = guide(g, k, W0, false, true) + guide(g, cn, cw);
+    p = point(g, 16, W0, '', { old: true }) + point(g, cn, cw, 'C', { dx: -12, a: 'end' })
+      + point(g, k, W0, 'K', { dx: 0, dy: P > 20 ? -12 : 24, a: 'middle' });
+    tick(g, 'x', k, 'n(K)'); tick(g, 'x', cn, 'n(C)'); tick(g, 'x', 16, 'n*', true);
+    tick(g, 'y', cw, m(cw));
+  }
+  tick(g, 'y', W0, 'W₀');
+  return gd + c + p;
+}});
+const pa3 = $('#pa3');
+const upd3 = () => {
+  const P = +pa3.value;
+  $('#pa3o').textContent = P;
+  labC.set(P);
+  $('#r3K').textContent = nK(P);
+  $('#r3C').textContent = nC(P);
+  $('#say3').textContent = P === 20 ? 'Pᵃ = P₀ = 20：猜對了，就業就是預期的 n* = 16（K、C 都在 A 點）。'
+    : `Pᵃ = ${P} ${P > 20 ? '> P₀：nᵈ 右移' : '< P₀：nᵈ 左移'}。W 鎖在 21 → 走到 K，n(K) = ${nK(P)}；如果 W 能${P > 20 ? '漲' : '降'}到 ${m(wC(P))}（新興古典），只走到 C，n(C) = ${nC(P)}。`;
+};
+pa3.addEventListener('input', upd3);
+upd3();
+
+/* ---------- station 4: EAS(K) flatter than EAS(C) ---------- */
+const YK = P => 160 * P - 1820, YC = P => 80 * P - 220;
+const easC = chart($('#eas'), { x: [600, 2200], y: [14, 26], xl: 'Y', yl: 'P', mr: [70, 40], st: 17, paint(g, P) {
+  const L = (a, b) => g.nar ? b : a;
+  g.labs.push({ side: 't', x: g.X(1380), y: g.m.t - 12, text: 'AS', cls: 'as', muted: false });
+  let c = `<path class="c as" d="M${g.X(1380).toFixed(1)} ${g.m.t}V${g.m.t + g.ph}"/>`
+    + curve(g, y => (y + 220) / 80, 'nd', L('EAS(C)', 'C')) + curve(g, y => (y + 1820) / 160, 'eas', L('EAS(K)', 'K'));
+  let gd = guide(g, 1380, 20, true, false), p = point(g, 1380, 20, '', { old: P !== 20 });
+  tick(g, 'x', 1380, 'Y*'); tick(g, 'y', 20, 'P₀', P !== 20);
+  if (P !== 20) {
+    const k = YK(P), cc = YC(P);
+    gd += guide(g, Math.max(k, cc), P, true, false) + guide(g, k, P, false, true) + guide(g, cc, P, false, true);
+    p += point(g, k, P, 'K', { dx: 0, dy: -12, a: 'middle' }) + point(g, cc, P, 'C', { dx: 0, dy: -12, a: 'middle' });
+    tick(g, 'y', P, 'Pᵃ'); tick(g, 'x', k, 'Y(K)'); tick(g, 'x', cc, 'Y(C)');
+  }
+  return gd + c + p;
+}});
+const pa4 = $('#pa4');
+const sgn = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
+const upd4 = () => {
+  const P = +pa4.value;
+  $('#pa4o').textContent = P;
+  easC.set(P);
+  $('#r4K').textContent = YK(P);
+  $('#r4C').textContent = YC(P);
+  $('#r4dK').textContent = sgn(YK(P) - 1380);
+  $('#r4dC').textContent = sgn(YC(P) - 1380);
+};
+pa4.addEventListener('input', upd4);
+upd4();
+
+/* ---------- station 5: staggered two-year contracts ---------- */
+const deals = mode => {
+  if (mode === 'sync') return [[-1, 100, 'wa'], [1, 90, 'wa'], [3, 90, 'wa'], [5, 90, 'wa']];
+  const cs = [[-1, 100, 'wa'], [0, 100, 'wb']];
+  for (let t = 1; t <= 6; t++) cs.push([t, cs[cs.length - 1][1] / 2 + 45, t % 2 ? 'wa' : 'wb']);
+  return cs;
+};
+const avgW = (cs, t) => { const a = cs.filter(c => c[0] <= t && t < c[0] + 2); return a.reduce((s, c) => s + c[1], 0) / a.length; };
+const ovC = chart($('#ov'), { x: [0, 6], y: [86, 102], xl: '年', yl: '工資', mr: [20, 16], st: 'stag', paint(g, mode) {
+  const cs = deals(mode), pts = [0, 1, 2, 3, 4, 5, 6].map(t => [t, avgW(cs, t)]);
+  g.labs.push({ side: 't', x: g.X(1), y: g.m.t - 12, text: '央行緊縮', cls: 'as', muted: false });
+  let s = poly(g, [[1, 86], [1, 102]], 'as dash old');
+  for (const [t0, w, cl] of cs) s += poly(g, [[Math.max(t0, 0), w], [t0 + 2, w]], cl);
+  s += poly(g, pts, 'eas');
+  for (const [t, w] of pts) s += point(g, t, w, '');
+  tick(g, 'y', 100, '100'); tick(g, 'y', 90, '90');
+  for (let t = 0; t <= 6; t++) tick(g, 'x', t, String(t));
+  return s;
+}});
+tabs($('#ovTabs'), ovC, $('#ovSay'))('stag');
+
+/* ---------- station 6: the contract-wage calculator ---------- */
+const sl = ['xa', 'xb', 'ua', 'ub'].map(id => $('#' + id));
+const xUpd = () => {
+  const [a, b, u1, u2] = sl.map(i => +i.value);
+  sl.forEach(i => { i.nextElementSibling.textContent = i.value; });
+  const back = (a + b) / 2, gap = (u1 - 5) + (u2 - 5), x = back - 2 * gap;
+  $('#xf1').textContent = `xₜ = ½(${a} + ${b}) − 2[(${u1} − 5) + (${u2} − 5)]`;
+  $('#xf2').textContent = `= ${m(back)} − 2 × ${gap < 0 ? '(' + m(gap) + ')' : gap} = ${m(x)}`;
+  $('#xans').textContent = `新約 xₜ = ${m(x)}，今年平均工資 Wₜ = ½(${m(x)} + ${a}) = ${m((x + a) / 2)}`;
+};
+sl.forEach(i => i.addEventListener('input', xUpd));
+xUpd();
+
+/* ---------- station 7: when did people learn about the policy ---------- */
+const PATH = {
+  pre: [[0, 100], [6, 100]],
+  post: [[0, 100], [1, 100], [1, 95], [2, 96.5], [3, 98], [4, 99], [5, 99.6], [6, 100]],
+  grad: [[0, 100], [1, 100], [1.5, 99.2], [2, 98.9], [3, 99.2], [4, 99.6], [5, 99.9], [6, 100]]
+};
+const polC = chart($('#pol'), { x: [0, 6], y: [93, 101.5], xl: '年', yl: 'Y', mr: [20, 16], st: 'post', paint(g, k) {
+  g.labs.push({ side: 't', x: g.X(1), y: g.m.t - 12, text: '緊縮上路', cls: 'as', muted: false });
+  let s = poly(g, [[1, 93], [1, 101.5]], 'as dash old') + poly(g, [[0, 100], [6, 100]], 'as dash') + poly(g, PATH[k], 'pf');
+  tick(g, 'y', 100, 'Y*');
+  for (let t = 0; t <= 6; t++) tick(g, 'x', t, String(t));
+  return s;
+}});
+tabs($('#polTabs'), polC, $('#polSay'))('post');
+}
+</script>
+</body>
+</html>
