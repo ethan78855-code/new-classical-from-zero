@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>實質景氣循環 RBC 從零開始</title>
+<meta name="description" content="實質景氣循環（RBC，HT7 前半、Froyen 12.1）的入門複習：真實衝擊、魯賓遜模型、技術衝擊、資本累積與持續性、政策含意與批評，附互動圖、小測驗和題庫逐題解說。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<nav class="sch" aria-label="學派"><span>學派</span><a href="index.html">新興古典</a><a href="contract.html">契約工資</a><a href="rbc.html" aria-current="page">RBC</a><a href="new-keynesian.html">新凱因斯</a></nav>
+
+<header class="hero">
+<h1>實質景氣循環（RBC），從零開始</h1>
+<p class="lead">整章只講一件事：<b>景氣好壞，是大家對「真實衝擊」（技術、石油價格⋯⋯）做出的最適反應，不是市場出了毛病；所以政府不必去穩定景氣。</b>RBC 是第二代的新興古典。最後三站是<a href="#lv1">題目</a>：題庫的 4 題選擇、3 題計算，加上 Froyen 第 12 章習題，由簡到難逐題講。</p>
+<div class="sign"><span>同一件事</span>景氣衰退，就業減少</div>
+<div class="fork">
+ <article class="out" style="--c:var(--bl)">
+  <h3>凱因斯學派怎麼看</h3>
+  <div class="rows">
+   <div class="kv"><span>原因</span><b>總需求不足（投資、貨幣）</b></div>
+   <div class="kv"><span>失業</span><b>非自願：想工作卻找不到</b></div>
+   <div class="kv"><span>政府</span><b>要用政策把景氣拉回來</b></div>
+  </div>
+  <p>市場卡住了，需要有人幫忙。</p>
+ </article>
+ <article class="out" style="--c:var(--rd)">
+  <h3>RBC 怎麼看</h3>
+  <div class="rows">
+   <div class="kv"><span>原因</span><b>真實衝擊：技術變差、油價上漲⋯⋯</b></div>
+   <div class="kv"><span>失業</span><b>自願：工資變低，自己選擇少做</b></div>
+   <div class="kv"><span>政府</span><b>不必穩定：這已經是最好的反應</b></div>
+  </div>
+  <p>市場一直都正常，只是環境變了。</p>
+ </article>
+</div>
+<p class="s note">RBC = Real Business Cycle。「實質」是說衝擊來自真實的生產條件，不是貨幣。</p>
+</header>
+
+<nav class="route" aria-label="學習路線">
+<div class="scroll"><ol>
+ <li class="g" data-g="基礎"><a href="#s1"><i>1</i><span>RBC 是什麼</span></a></li>
+ <li class="g"><a href="#s2"><i>2</i><span>魯賓遜經濟</span></a></li>
+ <li class="b" data-g="模型"><a href="#s3"><i>3</i><span>技術衝擊</span></a></li>
+ <li class="b"><a href="#s4"><i>4</i><span>資本累積</span></a></li>
+ <li class="b"><a href="#s5"><i>5</i><span>暫時 vs 長期</span></a></li>
+ <li class="r" data-g="結論"><a href="#s6"><i>6</i><span>政策含意</span></a></li>
+ <li class="r"><a href="#s7"><i>7</i><span>三個批評</span></a></li>
+ <li class="a" data-g="測驗"><a href="#quiz"><i>測</i><span>小測驗</span></a></li>
+ <li class="v" data-g="題目"><a href="#lv1"><i>觀</i><span>觀念題</span></a></li>
+ <li class="v"><a href="#lv2"><i>算</i><span>計算題</span></a></li>
+ <li class="v"><a href="#lv3"><i>論</i><span>申論題</span></a></li>
+</ol></div>
+</nav>
+
+<main>
+<section class="stop g" id="s1">
+ <div class="dot">1</div>
+ <div class="txt">
+  <h2>RBC：第二代新興古典</h2>
+  <p>保留新興古典的兩個前提：<b>個人最適化</b>、<b>市場隨時結清</b>。</p>
+  <p>但不再用「貨幣意外、猜錯物價」解釋景氣。Barro 的理由：物價和貨幣的資訊很便宜，猜錯又會讓自己損失很大，大家早就花點力氣查清楚了；一直猜錯，就不算最適化。</p>
+  <p class="key">景氣循環是均衡現象：大家對真實衝擊的最適反應，失業都是自願的。</p>
+ </div>
+ <figure class="pic">
+  <h3>真實衝擊有哪些</h3>
+  <div class="two">
+   <div class="who"><h3>技術</h3><p>新發明、新的生產方法（z 變大或變小）</p></div>
+   <div class="who"><h3>環境</h3><p>天候、天災</p></div>
+   <div class="who"><h3>進口原料價格</h3><p>例如石油變貴</p></div>
+   <div class="who"><h3>稅率</h3><p>改變工作、儲蓄的誘因</p></div>
+   <div class="who"><h3>偏好</h3><p>例如大家變得更想休息</p></div>
+  </div>
+ </figure>
+</section>
+
+<section class="stop g" id="s2">
+ <div class="dot">2</div>
+ <div class="txt">
+  <h2>最簡單的模型：魯賓遜一個人的島</h2>
+  <p>島上只有一個人（代表性個人），自己工作、自己消費、自己存。他要讓效用最大：</p>
+  <span class="f">U = U(C, le)　C 是消費、le 是休閒</span>
+  <p>每多工作一小時，就少一小時休閒；他會比較「多做出來的產出」和「少掉的休閒」。</p>
+  <p class="key">所有選擇都是他自己最適化的結果，沒有人被迫失業。</p>
+ </div>
+ <figure class="pic">
+  <ol class="steps">
+   <li><b>生產</b><span class="f">Y = z·F(K, N)</span><span class="s">z 是技術，衝擊就是 z 變了。</span></li>
+   <li><b>產出分兩份</b><span class="f">Y = C + S</span><span class="s">吃掉的 C、存起來的 S。</span></li>
+   <li><b>存的變成下期的資本</b><span class="f">Kₜ₊₁ = Sₜ + (1 − δ)Kₜ</span><span class="s">δ 是折舊率：每期有 δ 比例的機器壞掉。</span></li>
+  </ol>
+  <p class="s">第 3 式就是題庫計算題用的式子（第 4 站）。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s3">
+ <div class="dot">3</div>
+ <div class="txt">
+  <h2>技術變好：生產函數往上跳</h2>
+  <p>z 暫時變大 → 同樣的工時能生產更多（A → A′）。</p>
+  <p>每小時產出變多 → 工資變高 → 魯賓遜想：<b>趁現在多工作</b>，以後再休息（跨期替代）→ N₀ → N₁，產出再增加（A′ → B）。</p>
+  <p class="key">技術衝擊 → 產出和工時一起變動：景氣循環不需要貨幣。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="pfTabs" role="group" aria-label="技術衝擊三步">
+   <button type="button" data-k="a" aria-pressed="false">原本 A</button>
+   <button type="button" data-k="up" aria-pressed="false">技術變好 A → A′</button>
+   <button type="button" data-k="b" aria-pressed="true">多工作 A′ → B</button>
+  </div>
+  <div class="fig"><svg id="pf" role="img" aria-label="生產函數圖：橫軸工時 N，縱軸產出 Y"></svg></div>
+  <div class="say" id="pfSay">
+   <p data-s="a">原本技術是 z₀，工作 N₀ 小時，生產 Y₀。</p>
+   <p data-s="up">技術暫時變好到 z₁：工時還是 N₀，產出就從 Y₀ 跳到 Y₁′。</p>
+   <p data-s="b">工資變高，趁機多工作到 N₁ → 產出再多到 Y₁。負向衝擊就整個反過來。</p>
+  </div>
+ </figure>
+</section>
+
+<section class="stop b" id="s4">
+ <div class="dot">4</div>
+ <div class="txt">
+  <h2>多存下來的，讓好處延續</h2>
+  <p>衝擊只有一期，產出卻會高好幾期，為什麼？</p>
+  <p>暫時多出來的產出，魯賓遜不會全部吃掉，會<b>存一部分</b>（讓消費平穩）。存的 S 變成機器 → 下期資本變多 → 衝擊過了，產出還是比較高。</p>
+  <span class="f">Kₜ₊₁ = Sₜ + (1 − δ)Kₜ<br>資本淨增加 ΔK = Sₜ − δKₜ</span>
+  <p class="key">持續性來自資本累積：S 比折舊多 → K 變大 → 之後幾期 Y 也高。</p>
+ </div>
+ <figure class="pic">
+  <p class="s">本期：Kₜ = 300、δ = 0.1、產出 Yₜ = 180。拉動消費 C 看看。</p>
+  <label class="sl" for="cc"><span>消費 Cₜ</span><input id="cc" type="range" min="60" max="170" step="10" value="120"><output id="cco" for="cc">120</output></label>
+  <div class="stk"><span>Kₜ</span><div><i class="o" style="width:67.5%">270</i><i class="d" style="width:7.5%">30</i></div></div>
+  <div class="stk"><span>Kₜ₊₁</span><div><i class="o" style="width:67.5%">270</i><i class="n" id="ks"></i></div></div>
+  <div class="lg"><span><i style="--c:var(--mute)"></i>留下來的 (1 − δ)K</span><span><i style="--c:var(--rd)"></i>折舊 δK</span><span><i style="--c:var(--gr)"></i>新存的 S</span></div>
+  <div class="read">
+   <div><span>儲蓄 S = Y − C</span><b id="rS"></b></div>
+   <div><span>折舊 δK</span><b>30</b></div>
+   <div><span>Kₜ₊₁</span><b id="rK"></b></div>
+   <div><span>ΔK</span><b id="rD"></b></div>
+  </div>
+  <p class="say" id="kSay"></p>
+ </figure>
+</section>
+
+<section class="stop b" id="s5">
+ <div class="dot">5</div>
+ <div class="txt">
+  <h2>暫時的衝擊 vs 長期的衝擊</h2>
+  <p><b>暫時的</b>：好日子只有今年 → 趁現在拚命做，多存一點留給以後。</p>
+  <p><b>長期的</b>：以後年年都這麼好 → 不急著現在拚，也不必多存，直接多消費。</p>
+  <p class="key">衝擊越持久，工作和儲蓄的反應反而越小。</p>
+ </div>
+ <figure class="pic" style="display:grid;gap:12px">
+  <article class="out" style="--c:var(--gr)">
+   <h3>只好一年（暫時）</h3>
+   <div class="rows">
+    <div class="bar"><span>工時 N</span><div class="trk"><i style="--w:75%"></i></div><b>大增</b></div>
+    <div class="bar"><span>儲蓄 S</span><div class="trk"><i style="--w:83%"></i></div><b>大增</b></div>
+    <div class="bar"><span>消費 C</span><div class="trk"><i style="--w:25%"></i></div><b>小增</b></div>
+   </div>
+  </article>
+  <article class="out" style="--c:var(--bl)">
+   <h3>好很多年（長期）</h3>
+   <div class="rows">
+    <div class="bar"><span>工時 N</span><div class="trk"><i style="--w:25%"></i></div><b>小增</b></div>
+    <div class="bar"><span>儲蓄 S</span><div class="trk"><i style="--w:25%"></i></div><b>小增</b></div>
+    <div class="bar"><span>消費 C</span><div class="trk"><i style="--w:75%"></i></div><b>大增</b></div>
+   </div>
+  </article>
+  <p class="s">示意：只比較反應的大小。</p>
+ </figure>
+</section>
+
+<section class="stop r" id="s6">
+ <div class="dot">6</div>
+ <div class="txt">
+  <h2>政策：別去穩定景氣</h2>
+  <p>景氣起伏是大家的最適反應，硬要把它抹平，<b>反而不好</b>。</p>
+  <ul>
+   <li><b>貨幣</b>：只決定物價，不影響實質產出；最好穩定、慢慢地成長。</li>
+   <li><b>財政</b>：透過<b>供給面</b>起作用。稅會改變工作和儲蓄的誘因（扭曲）；連定額稅也有財富效果。</li>
+   <li><b>怎麼籌錢</b>：該花的（例如國防）照花，選扭曲最小的方式：稅搭配鑄幣稅（印鈔的收入），讓「稅的扭曲＋通膨成本」最小。發公債只是把稅往後挪。</li>
+  </ul>
+  <p class="key">貨幣只管物價；財政看供給面誘因；不做需求面的穩定政策。</p>
+ </div>
+ <figure class="pic">
+  <h3>Lucas 算過一筆帳（Froyen 專欄 12-1）</h3>
+  <div class="crit">
+   <div><p><b>把景氣循環完全消除</b></p><p class="s">對大家福利的好處：非常小。</p></div>
+   <div><p><b>讓長期成長率高一點點</b></p><p class="s">好處：大很多。</p></div>
+  </div>
+  <p class="say">所以與其管需求面的起伏，不如把力氣放在供給面（技術、誘因）。</p>
+ </figure>
+</section>
+
+<section class="stop r" id="s7">
+ <div class="dot">7</div>
+ <div class="txt">
+  <h2>三個批評</h2>
+  <div class="crit">
+   <div><p><b>① 衝擊從哪來？</b>技術衝擊多半只發生在個別產業，很難讓整個經濟一起衰退。</p><p class="s">1970 年代的石油危機確實是真實衝擊；但 1980 年代初的衰退，是央行緊縮貨幣造成的。</p></div>
+   <div><p><b>② 勞動供給要很平</b>：景氣循環中，就業變很多、實質工資變很少。</p><p class="s">要用「自願」解釋，人得因為工資一點點變動就大改工時，不太合理（看右圖）。</p></div>
+   <div><p><b>③ 失業真的是自願的？</b>如果是自願，衰退時自己辭職的人應該變多。</p><p class="s">Froyen 專欄 12-2：1990 年衰退時，被裁員的比例大增，自己辭職的反而變少 → 比較像非自願失業。</p></div>
+  </div>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="lsTabs" role="group" aria-label="勞動供給的斜率">
+   <button type="button" data-k="flat" aria-pressed="true">供給很平</button>
+   <button type="button" data-k="steep" aria-pressed="false">供給比較陡</button>
+  </div>
+  <div class="fig"><svg id="ls" role="img" aria-label="勞動市場：技術變好使勞動需求右移，比較勞動供給平或陡"></svg></div>
+  <div class="read" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><span>工時 N 增加</span><b id="rN"></b></div>
+   <div><span>實質工資 W/P 增加</span><b id="rW"></b></div>
+  </div>
+  <div class="say" id="lsSay">
+   <p data-s="flat">供給很平：需求一右移，工時大增、工資只動一點 → 和景氣資料相符。但這表示人對工資非常敏感。</p>
+   <p data-s="steep">供給比較陡（一般的估計）：工時只多一點、工資大漲 → 和景氣資料不符。</p>
+  </div>
+ </figure>
+</section>
+
+<section class="stop a" id="quiz">
+ <div class="dot">測</div>
+ <div class="txt wide">
+  <h2>暖身：6 題小測驗</h2>
+  <p><span id="score">每題點一個答案</span>　<button type="button" class="btn ghost" id="redo">重做</button></p>
+ </div>
+ <div class="quiz wide">
+  <div class="q" data-a="1"><p>1. RBC 認為景氣波動主要來自？</p><div class="opts"><button type="button">貨幣意外</button><button type="button">真實衝擊（例如技術）</button><button type="button">總需求不足</button></div><p class="why" hidden>技術、油價、稅率、偏好等真實衝擊；貨幣只影響物價。</p></div>
+  <div class="q" data-a="1"><p>2. RBC 認為衰退時的失業是？</p><div class="opts"><button type="button">非自願的</button><button type="button">自願的</button></div><p class="why" hidden>市場隨時結清，少工作是大家自己的最適選擇。</p></div>
+  <div class="q" data-a="1"><p>3. 技術暫時變好，魯賓遜會？</p><div class="opts"><button type="button">少工作、多休息</button><button type="button">趁現在多工作、多存</button></div><p class="why" hidden>工資暫時變高，現在多做最划算；多出的產出存一部分。</p></div>
+  <div class="q" data-a="0"><p>4. Kₜ = 100、δ = 0.1、Sₜ = 20，Kₜ₊₁ = ？</p><div class="opts"><button type="button">110</button><button type="button">120</button><button type="button">90</button></div><p class="why" hidden>Kₜ₊₁ = 20 + 0.9 × 100 = 110。</p></div>
+  <div class="q" data-a="1"><p>5. RBC 對貨幣政策的主張？</p><div class="opts"><button type="button">積極用來穩定景氣</button><button type="button">穩定、慢慢成長就好</button></div><p class="why" hidden>貨幣只影響物價；穩定景氣既不需要，也做不到。</p></div>
+  <div class="q" data-a="0"><p>6. 只有一期的衝擊，為什麼影響會持續好幾期？</p><div class="opts"><button type="button">多存的變成資本，之後產出較高</button><button type="button">工資被契約鎖住</button></div><p class="why" hidden>Kₜ₊₁ = Sₜ + (1 − δ)Kₜ：資本變多，之後幾期產出也高。工資契約是契約工資模型的說法。</p></div>
+ </div>
+</section>
+
+<section class="stop v" id="lv1">
+ <div class="dot">觀</div>
+ <div class="txt wide">
+  <h2>題目第 1 級：觀念題</h2>
+  <p>題庫裡 RBC 的題目，由簡到難分三級。選擇題先選再看解說；申論題先想 3 個重點，再打開對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 2</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q1">
+   <div class="qm"><b>1</b><span>題庫選擇 10</span><a href="#s4">複習第 4 站</a></div>
+   <p class="qt">簡單 RBC 模型中，只發生一期的正向技術衝擊，為什麼之後好幾期的產出仍高於原水準？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　名目工資契約鎖兩年，無法調整</button>
+    <button type="button">B　多出來的產出存一部分變成投資，讓下期以後的資本 Kₜ₊₁ 變多</button>
+    <button type="button">C　央行跟著擴張貨幣供給</button>
+    <button type="button">D　消費者把多出來的產出當期全部吃掉</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>暫時的好處，存起來最划算 → Kₜ₊₁ = Sₜ + (1 − δ)Kₜ 變大 → 衝擊過了，產出還是比較高。</p>
+    <ul class="ex">
+     <li><b>A</b> 這是契約工資模型的說法。</li>
+     <li><b>C</b> RBC 的貨幣只影響物價。</li>
+     <li><b>D</b> 全吃掉就沒有儲蓄，K 不會變多，衝擊就不會持續。</li>
+    </ul>
+    <p class="key">持續性來自資本累積。</p>
+   </details>
+  </article>
+  <article class="qa" id="q2">
+   <div class="qm"><b>2</b><span>題庫選擇 9</span><a href="#s1">複習第 1 站</a></div>
+   <p class="qt">RBC 為什麼不再用「貨幣意外、猜錯物價」來解釋景氣波動？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　貨幣供給根本不影響物價</button>
+    <button type="button">B　物價和貨幣的資訊很便宜；一直猜錯而蒙受大損失，就不算最適化（Barro）</button>
+    <button type="button">C　勞動市場的名目工資向下僵固</button>
+    <button type="button">D　所有失業都是非自願的</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>資訊便宜 → 理性的人花一點成本就能查清楚，不會一直被貨幣意外騙。</p>
+    <ul class="ex">
+     <li><b>A</b> 貨幣會影響物價；RBC 是說它「只」影響物價。</li>
+     <li><b>C</b> 工資僵固是凱因斯派的說法；RBC 的市場隨時結清。</li>
+     <li><b>D</b> 剛好相反：RBC 認為失業是自願的。</li>
+    </ul>
+    <p class="key">RBC 不靠貨幣意外：景氣來自真實衝擊。</p>
+   </details>
+  </article>
+  <article class="qa" id="q3">
+   <div class="qm"><b>3</b><span>Froyen 申論 1</span><a href="#s1">複習第 1 站</a></div>
+   <p class="qt">RBC 理論的主要特色是什麼？它對景氣波動原因的看法，和凱因斯學派有什麼不同？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>第二代新興古典</b>：個人最適化、市場隨時結清。</li>
+     <li><b>景氣循環是均衡現象</b>：產出、就業的起伏是大家對衝擊的最適反應。</li>
+     <li><b>衝擊是真實的</b>（供給面）：技術、天候、油價等原料價格、稅率、偏好。</li>
+     <li>不用貨幣意外解釋；失業都是自願的。</li>
+     <li><b>凱因斯</b>：主要是需求面衝擊（投資、貨幣）加上工資、物價僵固 → 非自願失業，政府應該穩定。</li>
+    </ul>
+    <p class="key">RBC：真實衝擊＋最適反應；凱因斯：需求衝擊＋僵固。</p>
+   </details>
+  </article>
+  <article class="qa" id="q4">
+   <div class="qm"><b>4</b><span>Froyen 申論 4</span><a href="#s3">複習第 3 站</a></div>
+   <p class="qt">如果大家的偏好改變，變得更想休息，RBC 模型中產出和就業會怎樣？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>同樣的工資，願意工作的時數變少 → 勞動供給左移。</li>
+     <li>就業 N 下降 → 產出 Y = zF(K, N) 下降。</li>
+     <li>實質工資會上升一些（勞動變稀少）。</li>
+     <li>這是大家自己的最適選擇：產出下降，但福利沒有變差，政府不必干預。</li>
+    </ul>
+    <p class="key">偏好也是真實衝擊：N↓、Y↓，但這是自願的。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v" id="lv2">
+ <div class="dot">算</div>
+ <div class="txt wide">
+  <h2>第 2 級：計算題</h2>
+  <p>題庫的 RBC 計算只有一種：資本累積。兩個式子就夠了。</p>
+  <ul class="box tips">
+   <li><b>招式 1</b>　儲蓄 Sₜ = Yₜ − Cₜ（產出沒吃掉的部分）。</li>
+   <li><b>招式 2</b>　Kₜ₊₁ = Sₜ + (1 − δ)Kₜ；淨增加 ΔK = Sₜ − δKₜ。</li>
+  </ul>
+  <p class="s">「原題」連結可以到原網站做同一題。</p>
+  <div class="qbar"><output class="qsc">答對 0 / 3（計算題）</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q5">
+   <div class="qm"><b>5</b><span>計算・資本累積</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#rbc-1026" target="_blank" rel="noopener">原題 #rbc-1026 ↗</a></div>
+   <p class="qt">正向技術衝擊讓本期產出升到 Yₜ = 180，魯賓遜選擇消費 Cₜ = 90。求下期期初的資本 Kₜ₊₁。</p>
+   <span class="f">Kₜ = 300，δ = 0.1<br>Yₜ = 180，Cₜ = 90</span>
+   <form class="chk" data-ans="360" data-hint="先算 Sₜ = Yₜ − Cₜ，再代入 Kₜ₊₁ = Sₜ + (1 − δ)Kₜ。"><input aria-label="第 5 題的答案" placeholder="Kₜ₊₁ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>儲蓄</b><span class="f">Sₜ = 180 − 90 = 90</span></li>
+     <li><b>沒壞掉的資本</b><span class="f">(1 − 0.1) × 300 = 270</span><span class="s">折舊 0.1 × 300 = 30。</span></li>
+     <li><b>相加</b><span class="f">Kₜ₊₁ = 90 + 270 = 360</span></li>
+    </ol>
+    <p class="ans">Kₜ₊₁ = 360</p>
+    <p class="s">資本淨增加 ΔK = 90 − 30 = 60 &gt; 0 → 衝擊過了，下期產出也比較高。</p>
+    <p class="key">Kₜ₊₁ = 存的 + 沒壞的。</p>
+   </details>
+  </article>
+  <article class="qa" id="q6">
+   <div class="qm"><b>6</b><span>計算・資本累積</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#rbc-100C" target="_blank" rel="noopener">原題 #rbc-100C ↗</a></div>
+   <p class="qt">正向技術衝擊讓本期產出升到 Yₜ = 180，魯賓遜選擇消費 Cₜ = 140。求本期資本淨增加 ΔK = Kₜ₊₁ − Kₜ。</p>
+   <span class="f">Kₜ = 200，δ = 0.15<br>Yₜ = 180，Cₜ = 140</span>
+   <form class="chk" data-ans="10" data-hint="ΔK = 儲蓄 − 折舊 = (Yₜ − Cₜ) − δKₜ。"><input aria-label="第 6 題的答案" placeholder="ΔK = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>儲蓄</b><span class="f">Sₜ = 180 − 140 = 40</span></li>
+     <li><b>折舊</b><span class="f">δKₜ = 0.15 × 200 = 30</span></li>
+     <li><b>淨增加 = 存的 − 壞的</b><span class="f">ΔK = 40 − 30 = 10</span></li>
+    </ol>
+    <p class="ans">ΔK = 10</p>
+    <p class="s">用完整式驗算：Kₜ₊₁ = 40 + 0.85 × 200 = 210，210 − 200 = 10 ✓</p>
+    <p class="key">ΔK = S − δK：存得比壞得多，資本才會增加。</p>
+   </details>
+  </article>
+  <article class="qa" id="q7">
+   <div class="qm"><b>7</b><span>計算・資本累積</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#rbc-1019" target="_blank" rel="noopener">原題 #rbc-1019 ↗</a></div>
+   <p class="qt">正向技術衝擊讓本期產出升到 Yₜ = 260，魯賓遜選擇消費 Cₜ = 220。求下期期初的資本 Kₜ₊₁。</p>
+   <span class="f">Kₜ = 300，δ = 0.2<br>Yₜ = 260，Cₜ = 220</span>
+   <form class="chk" data-ans="280" data-hint="先算 S，再算 (1 − δ)Kₜ；答案可能比 Kₜ 小。"><input aria-label="第 7 題的答案" placeholder="Kₜ₊₁ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>儲蓄</b><span class="f">Sₜ = 260 − 220 = 40</span></li>
+     <li><b>沒壞掉的資本</b><span class="f">(1 − 0.2) × 300 = 240</span><span class="s">折舊 0.2 × 300 = 60。</span></li>
+     <li><b>相加</b><span class="f">Kₜ₊₁ = 40 + 240 = 280</span></li>
+    </ol>
+    <p class="ans">Kₜ₊₁ = 280（比 300 少 20）</p>
+    <p class="s">雖然有正向衝擊，但大部分拿去消費，存的 40 補不了折舊 60 → 資本反而減少。</p>
+    <p class="key">資本會不會增加，看 S 有沒有大於 δK。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v end" id="lv3">
+ <div class="dot">論</div>
+ <div class="txt wide">
+  <h2>第 3 級：申論題</h2>
+  <p>不用寫很長：寫 3 個重點，最後一句結論。先自己想，再打開「得分重點」對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 2</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q8">
+   <div class="qm"><b>8</b><span>題庫選擇 12</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">Froyen 專欄 12-2 看 1984–96 年美國勞動市場的流動資料，為什麼挑戰了 RBC 的「自願失業」說法？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　衰退時自願離職的比例暴增，被裁員的驟降</button>
+    <button type="button">B　衰退時被裁員的比例急升，自願離職的反而下降</button>
+    <button type="button">C　實質工資劇烈波動，就業完全不變</button>
+    <button type="button">D　1990 年代完全沒有衰退</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>如果衰退時的失業是「自己選擇多休息」，辭職的人應該變多；資料剛好相反，被裁員的變多 → 比較像非自願失業。</p>
+    <ul class="ex">
+     <li><b>A</b> 這是 RBC 預期會看到的，但資料相反。</li>
+     <li><b>C</b> 資料是就業變很多、實質工資變很少。</li>
+     <li><b>D</b> 1990 年有衰退，正是專欄看的時期。</li>
+    </ul>
+    <p class="key">被裁員的變多 → 失業不像是自願的。</p>
+   </details>
+  </article>
+  <article class="qa" id="q9">
+   <div class="qm"><b>9</b><span>題庫選擇 11</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">RBC 模型中，政府要籌措必要支出（例如國防），最適的財政和貨幣搭配是？</p>
+   <div class="opts" data-a="2">
+    <button type="button">A　全部靠所得稅，絕不印鈔</button>
+    <button type="button">B　全部發公債，永遠不必課稅</button>
+    <button type="button">C　課稅搭配鑄幣稅（印鈔的收入），讓「稅的扭曲＋通膨成本」加起來最小</button>
+    <button type="button">D　積極擴大赤字刺激總需求，消除景氣循環</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 C。</b>所得稅會讓人少工作、少儲蓄（扭曲）；多印鈔可以少收一點稅，但會帶來通膨成本。兩邊一起看，總成本最小。</p>
+    <ul class="ex">
+     <li><b>A</b> 只靠所得稅，稅率高、扭曲大。</li>
+     <li><b>B</b> 公債最後要還，只是把課稅時間往後挪。</li>
+     <li><b>D</b> RBC 不做需求面的刺激。</li>
+    </ul>
+    <p class="key">稅的扭曲＋通膨成本，加起來最小。</p>
+   </details>
+  </article>
+  <article class="qa" id="q10">
+   <div class="qm"><b>10</b><span>Froyen 申論 2</span><a href="#s3">複習第 3 站</a></div>
+   <p class="qt">在簡單 RBC 模型中，分析只持續一期的「負向」技術衝擊。</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>當期</b>：z↓ → 同樣工時的產出變少（生產函數往下移）。</li>
+     <li>工資變低 → 這期少工作，等以後再補（跨期替代）→ N↓，Y 再減少。</li>
+     <li>想讓消費平穩 → 不讓 C 掉太多 → 儲蓄 S 減少。</li>
+     <li>S 少 → Kₜ₊₁ = Sₜ + (1 − δ)Kₜ 變小 → 衝擊結束後，產出仍偏低一陣子，慢慢恢復。</li>
+     <li>這些都是最適反應，不需要政策。</li>
+    </ul>
+    <p class="key">一期衝擊 → Y、N、S 都下降 → K 變少 → 之後幾期 Y 仍偏低。</p>
+   </details>
+  </article>
+  <article class="qa" id="q11">
+   <div class="qm"><b>11</b><span>Froyen 申論 3</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">RBC 學派對貨幣政策和財政政策的看法是什麼？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>貨幣</b>：只決定物價；建議穩定、慢慢地成長；不必拿來穩定景氣。</li>
+     <li>景氣波動是最適反應，硬要消除反而不好。</li>
+     <li><b>財政</b>：透過供給面影響產出：政府支出和稅率改變工作、儲蓄的誘因；稅會扭曲，定額稅也有財富效果。</li>
+     <li>必要支出下讓稅的扭曲最小，並搭配適度鑄幣稅；公債只改變課稅時間。</li>
+    </ul>
+    <p class="key">貨幣只管物價；財政看供給面誘因；不做需求面的穩定。</p>
+   </details>
+  </article>
+  <article class="qa" id="q12">
+   <div class="qm"><b>12</b><span>Froyen 申論 10</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">美國布希政府調降勞動所得稅、股利稅和資本利得稅。用 RBC 模型分析效果。</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>勞動所得稅↓</b> → 稅後工資↑ → 多工作 → N↑ → Y↑。</li>
+     <li><b>股利、資本利得稅↓</b> → 儲蓄和投資的稅後報酬↑ → 多存多投資 → K↑ → 未來 Y↑。</li>
+     <li>RBC 看的是供給面誘因（扭曲變小），不是需求面的乘數。</li>
+     <li>但支出不變的話，以後要加稅或印鈔；發公債只是把稅往後挪，扭曲還在。</li>
+    </ul>
+    <p class="key">減稅 = 扭曲變小 → 多工作、多儲蓄 → 供給增加。</p>
+   </details>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <p>依 HT7 講義與 Froyen 第 12 章的觀念重新寫成的簡短解說（不含講義原文）｜題目取自原網站的實戰題庫，Froyen 習題為意譯｜2026-12-09</p>
+ <p>其他學派：<a href="index.html">新興古典</a>・<a href="contract.html">契約工資</a>・<a href="new-keynesian.html">新凱因斯</a>｜更完整的版本：<a href="https://ethan78855-code.github.io/macro-modern-schools/rbc.html">原本的 RBC 網頁</a>・<a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html">實戰題庫</a></p>
+</footer>
+
+<script src="kit.js"></script>
+<script>
+{
+const { $, fmt, chart, curve, guide, point, tick, tabs } = K;
+
+/* ---------- station 3: technology shock on the production function ---------- */
+const F = z => n => z * 12 * Math.sqrt(Math.max(n, 0));
+const N0 = 4, N1 = 5.5, z1 = 1.25;
+const pfC = chart($('#pf'), { x: [0, 9], y: [0, 40], xl: 'N', yl: 'Y', mr: [52, 40], st: 'b', paint(g, k) {
+  const y0 = F(1)(N0), y1p = F(z1)(N0), y1 = F(z1)(N1);
+  let c = curve(g, F(1), k === 'a' ? 'pf' : 'pf old', 'z₀F'), gd, p;
+  if (k === 'a') {
+    gd = guide(g, N0, y0);
+    p = point(g, N0, y0, 'A', { dx: -12, a: 'end' });
+    tick(g, 'x', N0, 'N₀'); tick(g, 'y', y0, 'Y₀');
+  } else {
+    c += curve(g, F(z1), 'pf', 'z₁F');
+    gd = guide(g, N0, y1p) + guide(g, N0, y0, true, false);
+    p = point(g, N0, y0, 'A', { old: true, dx: 12 }) + point(g, N0, y1p, 'A′', { dx: -12, a: 'end' });
+    tick(g, 'x', N0, 'N₀'); tick(g, 'y', y1p, 'Y₁′'); tick(g, 'y', y0, 'Y₀', true);
+    if (k === 'b') {
+      gd += guide(g, N1, y1);
+      p += point(g, N1, y1, 'B', { dx: -12, dy: -8, a: 'end' });
+      tick(g, 'x', N1, 'N₁'); tick(g, 'y', y1, 'Y₁');
+    }
+  }
+  return gd + c + p;
+}});
+tabs($('#pfTabs'), pfC, $('#pfSay'))('b');
+
+/* ---------- station 4: saving today becomes capital tomorrow ---------- */
+const cc = $('#cc');
+const kUpd = () => {
+  const C = +cc.value, S = 180 - C, d = S - 30;
+  $('#cco').textContent = C;
+  const ks = $('#ks');
+  ks.style.width = (S / 400 * 100).toFixed(1) + '%';
+  ks.textContent = S;
+  $('#rS').textContent = S;
+  $('#rK').textContent = 270 + S;
+  $('#rD').textContent = d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '0';
+  $('#kSay').textContent = d > 0 ? `存了 ${S}，比折舊 30 多 → 資本增加 ${d}：下期產出也會比較高。`
+    : d < 0 ? `只存 ${S}，補不了折舊 30 → 資本減少 ${-d}。` : '存的剛好補回折舊 → 資本不變。';
+};
+cc.addEventListener('input', kUpd);
+kUpd();
+
+/* ---------- station 7: how flat must labour supply be ---------- */
+const ld = a => n => a - 0.8 * n, LS = { flat: n => 4.5 + 0.1 * n, steep: n => -5 + 2 * n };
+const eqm = (a, k) => { const n = k === 'flat' ? (a - 4.5) / 0.9 : (a + 5) / 2.8; return [n, a - 0.8 * n]; };
+const lsC = chart($('#ls'), { x: [0, 10], y: [0, 10], xl: 'N', yl: 'W/P', mr: [48, 36], st: 'flat', paint(g, k) {
+  const [n0, w0] = eqm(9, k), [n1, w1] = eqm(11, k);
+  const c = curve(g, ld(9), 'nd old', 'Lᵈ₀') + curve(g, ld(11), 'nd', 'Lᵈ₁') + curve(g, LS[k], 'ns', 'Lˢ');
+  tick(g, 'x', n1, 'N₁'); tick(g, 'x', n0, 'N₀', true);
+  tick(g, 'y', w1, 'w₁'); tick(g, 'y', w0, 'w₀', true);
+  return guide(g, n0, w0) + guide(g, n1, w1) + c
+    + point(g, n0, w0, 'A', { old: true, dx: -12, a: 'end' }) + point(g, n1, w1, 'B', { dx: 0, dy: -12, a: 'middle' });
+}});
+tabs($('#lsTabs'), lsC, $('#lsSay'), k => {
+  const [n0, w0] = eqm(9, k), [n1, w1] = eqm(11, k);
+  $('#rN').textContent = '+' + fmt(n1 - n0);
+  $('#rW').textContent = '+' + fmt(w1 - w0);
+})('flat');
+}
+</script>
+</body>
+</html>
