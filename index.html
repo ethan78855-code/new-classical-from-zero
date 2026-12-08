@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新興古典從零開始</title>
+<meta name="claude:search" content="A beginner-friendly study page on New Classical macroeconomics: real wages, expected prices, the EAS curve, rational expectations and why anticipated policy has no real effect. Laid out like a metro line map where each concept is a station, with short Chinese explanations, small interactive charts, a click-to-answer quiz, and a 24-question worked review (concept, calculation and essay questions, easiest first) with answer checking and step-by-step solutions. Similar to a lecture explainer or exam review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+/* VOICE   everyday study aid: calm, few words, one idea per stop
+   IDEA    a metro line map: each concept is a station, riding from basics to the conclusion
+   PICTURE first screen: the "print 10% more money" board forking into 料到 vs 沒料到 bar panels; every station has its own live chart
+   COLOUR  white / night #0e1116, near-black ink; line colours green (basics), blue (model), red (conclusion), amber (quiz), violet (worked questions)
+   TYPE    Figtree 800 + Figtree, Noto Sans TC for Chinese
+   LAYOUT  title across the top, outcome panels beneath, route strip; stations = rail | text | figure, stacking under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#121417,#eef1f5);--mute:light-dark(#525a67,#a8b0bc);--rule:light-dark(#dde1e6,#2b313a);--soft:light-dark(#f2f4f7,#171c23);--gr:light-dark(#00844a,#27c07c);--bl:light-dark(#0a5cff,#5b8fff);--rd:light-dark(#e6261f,#ff5b53);--am:light-dark(#ffb400,#ffc53d);--vi:light-dark(#7a3ff2,#a98bff);--on:light-dark(#fff,#0e1116);--gut:max(5vw,16px);--f:"Figtree","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:800;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,27px);line-height:1.3;margin-bottom:12px;text-wrap:balance}
+h3{font-size:17px;line-height:1.4;margin-bottom:6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin:3px 0}
+sup,sub{font-size:.68em;line-height:0}
+a{color:var(--bl)}
+.s{font-size:14px;color:var(--mute)}
+.g{--lc:var(--gr);--onl:var(--on)}
+.b{--lc:var(--bl);--onl:var(--on)}
+.r{--lc:var(--rd);--onl:var(--on)}
+.a{--lc:var(--am);--onl:#121417}
+.v{--lc:var(--vi);--onl:var(--on)}
+.hero{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,52px) var(--gut) 22px}
+.lead{max-width:46em;margin:14px 0 20px}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--ink);color:var(--bg);border-radius:10px;padding:11px 16px;font-weight:800}
+.sign span{font-size:14px;padding:1px 9px;border-radius:6px;background:var(--am);color:#121417}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.out{border:2px solid var(--c);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.out h3{background:var(--c);color:var(--on);padding:9px 14px;margin:0}
+.rows{padding:16px 14px 4px}
+.bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin-bottom:12px;font-size:15px}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:14px;border-radius:7px;background:var(--soft)}
+.trk::before{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45}
+.trk i{position:absolute;top:0;bottom:0;left:50%;width:calc(var(--w) / 2);background:var(--c);border-radius:0 7px 7px 0;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.trk i.neg{left:auto;right:50%;border-radius:7px 0 0 7px;transform-origin:right}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.trk i{animation:none}}
+.out p{margin:auto 0 0;padding:2px 14px 14px;font-size:15px;font-weight:700}
+.note{margin:10px 0 0}
+.route{border-block:1px solid var(--rule);background:var(--bg);z-index:5}
+@media (min-width:900px){.route{position:sticky;top:0}}
+.scroll{overflow-x:auto}
+.route ol{display:flex;list-style:none;margin:0 auto;padding:8px var(--gut);min-width:1120px;max-width:1320px}
+.route li{flex:1 1 0;position:relative;padding-top:20px;margin:0}
+.route li::before{content:"";position:absolute;left:0;right:0;top:31px;height:8px;background:var(--lc)}
+.route li:first-child::before{left:50%}
+.route li:last-child::before{right:50%}
+.route li[data-g]::after{content:attr(data-g);position:absolute;top:0;left:calc(50% - 15px);font-size:13px;font-weight:800;color:var(--lc);white-space:nowrap}
+.route li.a[data-g]::after{color:var(--ink)}
+.route a{display:grid;justify-items:center;gap:3px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;border-radius:8px;padding-bottom:2px}
+.route a i{font-style:normal;position:relative;width:30px;height:30px;border-radius:50%;border:5px solid var(--lc);background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
+.route a span{white-space:nowrap}
+.route a:hover i,.route a.on i{background:var(--lc);color:var(--onl)}
+.route a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stop{position:relative;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 44px;align-items:start;padding:40px var(--gut) 44px calc(var(--gut) + 64px)}
+.stop::before{content:"";position:absolute;left:calc(var(--gut) + 15px);top:0;bottom:0;width:10px;background:var(--lc)}
+.end::before{bottom:auto;height:60px}
+.dot{position:absolute;left:var(--gut);top:39px;width:40px;height:40px;border-radius:50%;border:7px solid var(--lc);background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1}
+.txt{grid-column:1}
+.pic{grid-column:2;margin:0;background:var(--soft);border-radius:14px;padding:14px}
+.wide{grid-column:1/-1}
+.key{background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;font-weight:700;margin:14px 0 0}
+.key::before{content:"記住";display:inline-block;margin-right:10px;font-size:14px;font-weight:800;padding:0 8px;border-radius:6px;background:var(--lc);color:var(--onl)}
+.box{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.f{display:block;font-weight:700;background:var(--bg);border-radius:8px;padding:6px 10px;margin:6px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fig{position:relative;height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs,.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tabs button,.btn{font:inherit;font-size:15px;font-weight:700;line-height:1.3;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--lc);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true],.btn{background:var(--lc);color:var(--onl)}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.say{margin:10px 0 0;font-size:15px}
+.say p{margin:0}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.eq>div:first-child{flex:1 1 10em}
+.eq small{display:block;font-size:13px;color:var(--mute)}
+.nw{white-space:nowrap}
+.eq .bx{display:flex;gap:6px;flex:none}
+.eq svg{width:58px;height:42px;display:block}
+.eq svg.part{clip-path:inset(0 10% 0 0)}
+.eq .res{flex:none;margin-left:auto;font-weight:800;white-space:nowrap}
+.nl{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:4px 14px;margin-bottom:10px}
+.nl>b{font-size:15px}
+.nl>span{font-weight:800;font-size:15px;white-space:nowrap;text-align:right}
+.ln{position:relative;height:64px}
+.ln::before{content:"";position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:var(--rule)}
+.ln i{position:absolute;top:24px;width:16px;height:16px;margin-left:-8px;border-radius:50%}
+.ln .pe{border:3px solid var(--ink);background:var(--bg)}
+.ln .pa{top:27px;width:10px;height:10px;margin-left:-5px;background:var(--rd)}
+.ln em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.ln .pe em{bottom:18px}
+.ln .pa em{top:14px;color:var(--rd)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who{background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--rule)}
+.who svg{width:60px;height:52px;display:block;margin-bottom:6px}
+.who p{font-size:15px}
+.who .big{font-size:27px;font-weight:800;margin:6px 0 2px;white-space:nowrap}
+.big.d{color:var(--bl)}
+.big.u{color:var(--rd)}
+.mini{display:flex;list-style:none;padding:0;margin:14px 0}
+.mini li{flex:1 1 0;position:relative;text-align:center;font-size:14px;font-weight:700;padding:26px 2px 0;margin:0;white-space:nowrap}
+.mini li::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:var(--lc)}
+.mini li:first-child::before{left:50%}
+.mini li:last-child::before{right:50%}
+.mini li::after{content:"";position:absolute;top:2px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--lc)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 12px 40px;margin:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--lc);color:var(--onl);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps li::after{content:"";position:absolute;left:12px;top:30px;bottom:2px;width:4px;border-radius:2px;background:var(--lc);opacity:.3}
+.steps b{display:block;font-size:15px}
+.steps .s{display:block}
+.ans{background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;font-weight:800;margin:4px 0 10px}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;gap:12px;align-items:center;margin-bottom:6px;font-weight:700;font-size:15px}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--rd);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--bg);border:6px solid var(--rd)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}
+.chips span{padding:1px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--rule);font-weight:700;font-size:14px}
+.chips span.on{background:var(--rd);border-color:var(--rd);color:var(--on)}
+.chips i{font-style:normal;color:var(--mute);font-size:14px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.read div{background:var(--bg);border-radius:10px;padding:6px 10px}
+.read span{display:block;font-size:13px;color:var(--mute)}
+.read b{white-space:nowrap;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}
+.crit{display:grid;gap:10px}
+.crit div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.crit p{margin:0 0 4px;font-size:15px}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q{background:var(--soft);border-radius:14px;padding:14px}
+.q>p:first-child{font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.ok{border-color:var(--gr);background:var(--gr);color:var(--on)}
+.opts button.no{border-color:var(--rd);background:var(--rd);color:var(--on)}
+.opts button:disabled:not(.ok):not(.no){opacity:.45;cursor:default}
+.why{margin:10px 0 0;font-size:15px}
+.foot{max-width:1320px;margin:0 auto;padding:22px var(--gut) 48px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+svg text{font:700 14px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+svg .ax{fill:none;stroke:var(--ink);stroke-width:1.6}
+svg .gd{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 4}
+svg .c{fill:none;stroke-width:3.2;stroke-linecap:round}
+svg .as{stroke:var(--ink)}
+svg .ad,svg .nd{stroke:var(--bl)}
+svg .eas,svg .ns{stroke:var(--rd)}
+svg .old{opacity:.3}
+svg .dash{stroke-dasharray:8 6}
+svg .pt{fill:var(--ink);stroke:var(--soft);stroke-width:3}
+svg .pt.old{opacity:.45}
+svg .ring{fill:var(--soft);stroke:var(--ink);stroke-width:3}
+svg text.t-ad,svg text.t-nd{fill:var(--bl)}
+svg text.t-eas,svg text.t-ns{fill:var(--rd)}
+svg text.tm{fill:var(--mute)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:6px}
+.qbar output{font-weight:800;font-variant-numeric:tabular-nums;margin-right:6px}
+.tips{list-style:none;margin:0 0 8px}
+.tips li{margin:3px 0}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.qa{background:var(--soft);border-radius:14px;padding:14px 16px 4px;scroll-margin-top:110px}
+.qm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--mute)}
+.qm b{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:var(--lc);color:var(--onl);font-size:15px;font-weight:800}
+.qm a{margin-left:auto}
+.qt{font-weight:700}
+.qa .opts{display:grid;gap:8px}
+.qa .opts button{text-align:left;width:100%}
+.chk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.chk input{font:inherit;font-weight:700;width:8.5em;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chk output{flex-basis:100%;font-size:15px;font-weight:800}
+.chk output:empty{display:none}
+.chk output.ok{color:var(--gr)}
+.chk output.no{color:var(--rd)}
+.qa details{margin-top:10px;border-top:1px solid var(--rule)}
+.qa summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-weight:800;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"";border-left:8px solid var(--lc);border-block:6px solid transparent;transition:transform .15s}
+.qa details[open]>summary::before{transform:rotate(90deg)}
+.qa summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.qa details>:last-child{margin-bottom:14px}
+.ex{font-size:15px}
+.qa .key{font-size:15px;margin-top:4px}
+.qa .ans{margin:0 0 8px}
+@media (max-width:1000px){.quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.stop{grid-template-columns:minmax(0,1fr)}.txt,.pic{grid-column:1}.qgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+.fork,.quiz{grid-template-columns:minmax(0,1fr)}
+.stop{padding:32px 16px 36px 58px}
+.stop::before{left:24px;width:8px}
+.dot{left:12px;top:30px;width:32px;height:32px;border-width:6px;font-size:13px}
+.end::before{height:46px}
+.pic{padding:10px}
+.fig{height:270px}
+.tabs button{font-size:14px;padding:6px 12px}
+.read{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack thead{display:none}
+.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}
+.stack th,.stack td{display:block;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:800;color:var(--mute)}
+}
+@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.nl{grid-template-columns:minmax(0,1fr) auto}.nl .ln{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bento" viewBox="0 0 64 46">
+<ellipse cx="32" cy="42.5" rx="28" ry="3" fill="#000" opacity=".14"/>
+<rect x="2" y="5" width="60" height="35" rx="7" fill="#c81e18"/>
+<rect x="2" y="5" width="60" height="6" rx="3" fill="#ff7a6e" opacity=".55"/>
+<rect x="6" y="10" width="52" height="26" rx="4" fill="#2a2420"/>
+<rect x="8" y="12" width="25" height="22" rx="3" fill="#fffaf0"/>
+<circle cx="20.5" cy="23" r="3.4" fill="#d1243a"/>
+<circle cx="44" cy="18.5" r="5.5" fill="#ffb400"/>
+<circle cx="44" cy="18.5" r="2.4" fill="#ff8a00"/>
+<rect x="36" y="26" width="18" height="7" rx="3" fill="#00a05a"/>
+</symbol></defs></svg>
+
+<header class="hero">
+<h1>新興古典學派，從零開始</h1>
+<p class="lead">整章只講一件事：<b>大家料得到的政策，連短期都改變不了產出；只有「沒料到」的意外，產出才會暫時變動。</b>下面沿著路線一站一站走，每站只講一個觀念；最後三站是<a href="#lv1">題目</a>：原網站題庫的新興古典 24 題，由簡到難逐題講。</p>
+<div class="sign"><span>同一件事</span>央行下個月多印 10% 的鈔票</div>
+<div class="fork">
+ <article class="out" style="--c:var(--bl)">
+  <h3>大家事先都知道</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"><i style="--w:83%"></i></div><b>+10%</b></div>
+   <div class="bar"><span>名目工資 W</span><div class="trk"><i style="--w:83%"></i></div><b>+10%</b></div>
+   <div class="bar"><span>實質工資 W/P</span><div class="trk"></div><b>不變</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"></div><b>不變</b></div>
+  </div>
+  <p>物價、工資一起漲 10%，實質的東西都沒變。</p>
+ </article>
+ <article class="out" style="--c:var(--rd)">
+  <h3>沒人料到（突襲）</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"><i style="--w:50%"></i></div><b>+6%</b></div>
+   <div class="bar"><span>名目工資 W</span><div class="trk"><i style="--w:25%"></i></div><b>+3%</b></div>
+   <div class="bar"><span>實質工資 W/P</span><div class="trk"><i class="neg" style="--w:25%"></i></div><b>−3%</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"><i style="--w:33%"></i></div><b>+4%</b></div>
+  </div>
+  <p>工資漲得比物價慢 → 老闆多請人 → 產出暫時增加。</p>
+ </article>
+</div>
+<p class="s note">「沒人料到」那欄是示意數字。工資為什麼會漲得比物價慢？看第 4 站。</p>
+</header>
+
+<nav class="route" aria-label="學習路線">
+<div class="scroll"><ol>
+ <li class="g" data-g="基礎"><a href="#s1"><i>1</i><span>實質工資</span></a></li>
+ <li class="g"><a href="#s2"><i>2</i><span>預期 Pᵉ</span></a></li>
+ <li class="g"><a href="#s3"><i>3</i><span>老闆 vs 勞工</span></a></li>
+ <li class="b" data-g="模型"><a href="#s4"><i>4</i><span>猜錯會怎樣</span></a></li>
+ <li class="b"><a href="#s5"><i>5</i><span>EAS 曲線</span></a></li>
+ <li class="b"><a href="#s6"><i>6</i><span>算 EAS</span></a></li>
+ <li class="b"><a href="#s7"><i>7</i><span>理性預期</span></a></li>
+ <li class="r" data-g="結論"><a href="#s8"><i>8</i><span>政策效果</span></a></li>
+ <li class="r"><a href="#s9"><i>9</i><span>課本補充</span></a></li>
+ <li class="a" data-g="測驗"><a href="#quiz"><i>測</i><span>小測驗</span></a></li>
+ <li class="v" data-g="題目"><a href="#lv1"><i>觀</i><span>觀念題</span></a></li>
+ <li class="v"><a href="#lv2"><i>算</i><span>計算題</span></a></li>
+ <li class="v"><a href="#lv3"><i>論</i><span>申論題</span></a></li>
+</ol></div>
+</nav>
+
+<main>
+<section class="stop g" id="s1">
+ <div class="dot">1</div>
+ <div class="txt">
+  <h2>實質工資：薪水真正買得到多少</h2>
+  <p><b>名目工資 W</b>：薪水的數字。<br><b>物價 P</b>：東西的價格。<br><b>實質工資 W/P</b>：薪水真正買得到多少東西。</p>
+  <p class="s">圖中第三行是後面的關鍵：薪水漲得比物價慢，實質工資其實變少了。</p>
+  <p class="key">W 和 P 漲一樣多 → W/P 不變：數字變大，生活沒變好。</p>
+ </div>
+ <figure class="pic">
+  <div class="eq"><div><span class="nw">時薪 200</span> ÷ <span class="nw">便當 100</span><small>現在</small></div><div class="bx"><svg aria-hidden="true"><use href="#bento"/></svg><svg aria-hidden="true"><use href="#bento"/></svg></div><span class="res">= 2 個</span></div>
+  <div class="eq"><div><span class="nw">時薪 400</span> ÷ <span class="nw">便當 200</span><small>薪水、物價都翻倍</small></div><div class="bx"><svg aria-hidden="true"><use href="#bento"/></svg><svg aria-hidden="true"><use href="#bento"/></svg></div><span class="res">= 還是 2 個</span></div>
+  <div class="eq"><div><span class="nw">時薪 210</span> ÷ <span class="nw">便當 110</span><small>物價 +10%，薪水只 +5%</small></div><div class="bx"><svg aria-hidden="true"><use href="#bento"/></svg><svg class="part" aria-hidden="true"><use href="#bento"/></svg></div><span class="res">≈ 1.9 個</span></div>
+ </figure>
+</section>
+
+<section class="stop g" id="s2">
+ <div class="dot">2</div>
+ <div class="txt">
+  <h2>預期物價 P<sup>e</sup>：先用猜的</h2>
+  <p>做決定的當下，常常還不知道今年物價 P 是多少，只能先猜。猜的值叫<b>預期物價 P<sup>e</sup></b>。</p>
+  <p>猜完跟實際一比，只有三種結果（看圖）。</p>
+  <p class="key">整章都在比 P 和 P<sup>e</sup>：有沒有猜錯、往哪邊錯。</p>
+ </div>
+ <figure class="pic">
+  <div class="nl"><b>猜對</b><div class="ln"><i class="pe" style="left:50%"><em>猜 100</em></i><i class="pa" style="left:50%"><em>實際 100</em></i></div><span>P = Pᵉ</span></div>
+  <div class="nl"><b>猜太低</b><div class="ln"><i class="pe" style="left:50%"><em>猜 100</em></i><i class="pa" style="left:75%"><em>實際 110</em></i></div><span>P &gt; Pᵉ</span></div>
+  <div class="nl"><b>猜太高</b><div class="ln"><i class="pe" style="left:50%"><em>猜 100</em></i><i class="pa" style="left:25%"><em>實際 90</em></i></div><span>P &lt; Pᵉ</span></div>
+ </figure>
+</section>
+
+<section class="stop g" id="s3">
+ <div class="dot">3</div>
+ <div class="txt">
+  <h2>老闆知道物價，勞工只能猜</h2>
+  <p>同一份薪水 W，兩邊拿去除的物價不一樣，這叫<b>資訊不對稱</b>。</p>
+  <p class="s">講義第 1 節的 5 個假設：效用極大、利潤極大、勞動市場每期結清（W 立刻調整）、未來不確定、資訊不完全且不對稱。</p>
+  <p class="key">老闆看 W/P，勞工看 W/P<sup>e</sup>。</p>
+ </div>
+ <figure class="pic two">
+  <div class="who">
+   <svg viewBox="0 0 64 56" aria-hidden="true"><ellipse cx="32" cy="52" rx="28" ry="3" fill="#000" opacity=".12"/><rect x="9" y="22" width="46" height="29" rx="2" fill="#f6f2e8" stroke="#121417" stroke-width="2"/><rect x="13" y="28" width="10" height="9" fill="#bfe0ff" stroke="#121417" stroke-width="2"/><rect x="42" y="28" width="9" height="9" fill="#bfe0ff" stroke="#121417" stroke-width="2"/><rect x="27" y="33" width="11" height="18" fill="#0a5cff" stroke="#121417" stroke-width="2"/><path d="M5 22 11 8h42l6 14z" fill="#e6261f" stroke="#121417" stroke-width="2" stroke-linejoin="round"/><path d="M20 9 18 21M32 9v12M44 9l2 12" stroke="#fff" stroke-width="4"/></svg>
+   <h3>老闆（雇人的一方）</h3>
+   <p>自己的產品賣多少，一看就知道 → <b>知道 P</b></p>
+   <p class="big d">W / P</p>
+   <p class="s">實際的實質工資 → 決定勞動需求 n<sup>d</sup></p>
+  </div>
+  <div class="who">
+   <svg viewBox="0 0 64 56" aria-hidden="true"><ellipse cx="30" cy="52" rx="26" ry="3" fill="#000" opacity=".12"/><path d="M16 26C16 10 42 10 42 26" fill="none" stroke="#121417" stroke-width="3"/><circle cx="22" cy="22" r="7" fill="#e6261f" stroke="#121417" stroke-width="2"/><rect x="29" y="13" width="9" height="15" rx="3" fill="#ffb400" stroke="#121417" stroke-width="2"/><path d="M39 25c2-8 8-10 11-8-2 6-6 9-11 8z" fill="#00a05a" stroke="#121417" stroke-width="2"/><path d="M6 26h46l-6 24H12z" fill="#d79a4b" stroke="#121417" stroke-width="2" stroke-linejoin="round"/><path d="M10 34h38M12 42h34" stroke="#121417" stroke-width="1.5" opacity=".5"/><circle cx="54" cy="11" r="9" fill="#fff" stroke="#121417" stroke-width="2"/><text x="54" y="16" text-anchor="middle" style="font-size:13px;stroke-width:0;fill:#121417">?</text></svg>
+   <h3>勞工（工作的一方）</h3>
+   <p>要買幾千種東西，還不知道整體物價 → <b>只能猜 P<sup>e</sup></b></p>
+   <p class="big u">W / P<sup>e</sup></p>
+   <p class="s">預期的實質工資 → 決定勞動供給 n<sup>s</sup></p>
+  </div>
+ </figure>
+</section>
+
+<section class="stop b" id="s4">
+ <div class="dot">4</div>
+ <div class="txt">
+  <h2>猜錯的時候，就業量會變</h2>
+  <p>物價一變，老闆馬上知道，勞工還在用舊的 P<sup>e</sup>。兩邊算的實質工資不一樣，就業量就被推動了。按圖上方三個按鈕看看。</p>
+  <p>就業 n 增加 → 產出 Y 增加（生產函數 Y = f(n)）。</p>
+  <p class="box"><b>注意：</b>P &lt; P<sup>e</sup> 的失業是<b>自願性失業</b>。市場仍然結清（n<sup>d</sup> = n<sup>s</sup>），是勞工以為工資變低，自己不想做。</p>
+  <p class="key">P = P<sup>e</sup> 充分就業；P &gt; P<sup>e</sup> 過度充分就業；P &lt; P<sup>e</sup> 失業。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="labTabs" role="group" aria-label="三種情況">
+   <button type="button" data-k="same" aria-pressed="false">P = Pᵉ 都料到</button>
+   <button type="button" data-k="up" aria-pressed="true">P &gt; Pᵉ 意外漲</button>
+   <button type="button" data-k="down" aria-pressed="false">P &lt; Pᵉ 意外跌</button>
+  </div>
+  <div class="fig"><svg id="lab" role="img" aria-label="勞動市場圖：橫軸是就業 n，縱軸是名目工資 W"></svg></div>
+  <div class="say" id="labSay">
+   <p data-s="same">物價漲到 P₁，勞工也料到（Pᵉ = P₁）：nᵈ、nˢ 一起往上移。W 漲到 W₁，就業留在 n*，W/P 不變，就是古典模型。</p>
+   <p data-s="up">物價意外漲到 P₁，勞工還以為是 P₀：只有 nᵈ 右移。W 漲到 W₁ 但漲得比 P 少 → 老闆覺得 W/P 變便宜，多請人；勞工以為 W/Pᵉ 變高，多做。就業 n₁ &gt; n*（過度充分就業）。</p>
+   <p data-s="down">物價意外跌到 P₂：只有 nᵈ 左移。W 降到 W₂ 但降得比 P 少 → 老闆覺得 W/P 變貴，少請人；勞工以為 W/Pᵉ 變低，少做。就業 n₂ &lt; n*（失業）。</p>
+  </div>
+ </figure>
+</section>
+
+<section class="stop b" id="s5">
+ <div class="dot">5</div>
+ <div class="txt">
+  <h2>EAS：把「猜錯」畫成一條線</h2>
+  <p><b>EAS（預期擴張的總合供給）</b>：<b>固定 P<sup>e</sup></b> 時，每個物價 P 對應的產出 Y。</p>
+  <span class="f">Y = Y* + α(P − P<sup>e</sup>)</span>
+  <ul>
+   <li>猜對 P = P<sup>e</sup> → Y = Y*：EAS 一定在 P = P<sup>e</sup> 的高度穿過垂直的 AS。</li>
+   <li>P &gt; P<sup>e</sup> → Y &gt; Y*；P &lt; P<sup>e</sup> → Y &lt; Y*。</li>
+   <li>P<sup>e</sup> 上升 → 整條 EAS 往上移（拉圖上的拉桿看看）。</li>
+   <li>古典的垂直 AS ＝ 大家都完全知道物價（完全預知）時的 EAS。</li>
+  </ul>
+  <p class="key">只有猜錯（P ≠ P<sup>e</sup>），產出才會離開 Y*。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="pe"><span>預期物價 Pᵉ</span><input id="pe" type="range" min="85" max="115" step="5" value="110"><output id="peo" for="pe">110</output></label>
+  <div class="fig"><svg id="eas" role="img" aria-label="EAS 與垂直 AS 的圖"></svg></div>
+  <p class="say" id="easSay">Pᵉ = 110：整條 EAS 往上移，和 AS 改交在 P = 110。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s6">
+ <div class="dot">6</div>
+ <div class="txt">
+  <h2>必考計算：求 EAS 方程式</h2>
+  <p>講義例題：</p>
+  <span class="f">Y = 900 + 190n<br>n<sup>d</sup> = 10 − 5(W − P)<br>n<sup>s</sup> = 20 + 5(W − P<sup>e</sup>)</span>
+  <ol class="mini"><li>令 n<sup>d</sup>=n<sup>s</sup></li><li>解 W−P</li><li>代回求 n</li><li>代入求 Y</li></ol>
+  <p class="s">看懂答案：P = P<sup>e</sup> 時 Y = 3750（就是 Y*）；物價每比預期高 1，產出多 475。</p>
+  <p class="key">先湊出 (W − P)，再一路代回去。</p>
+ </div>
+ <figure class="pic">
+  <ol class="steps">
+   <li><b>令勞動市場結清 n<sup>d</sup> = n<sup>s</sup></b><span class="f">10 − 5(W − P) = 20 + 5(W − P<sup>e</sup>)</span></li>
+   <li><b>兩邊同減 5(W − P)，把 W − P 湊出來</b><span class="f">10 − 10(W − P) = 20 + 5(P − P<sup>e</sup>)</span><span class="s">右邊：5(W − P<sup>e</sup>) − 5(W − P) = 5(P − P<sup>e</sup>)</span><span class="f">−10(W − P) = 10 + 5(P − P<sup>e</sup>)</span><span class="f">W − P = −1 − ½(P − P<sup>e</sup>)</span></li>
+   <li><b>代回 n<sup>d</sup> 求就業 n</b><span class="f">n = 10 − 5[−1 − ½(P − P<sup>e</sup>)]</span><span class="f">= 10 + 5 + 2.5(P − P<sup>e</sup>) = 15 + 2.5(P − P<sup>e</sup>)</span></li>
+   <li><b>代入生產函數 Y</b><span class="f">Y = 900 + 190[15 + 2.5(P − P<sup>e</sup>)]</span><span class="f">= 900 + 2850 + 475(P − P<sup>e</sup>)</span></li>
+  </ol>
+  <p class="ans">EAS：Y = 3750 + 475(P − P<sup>e</sup>)</p>
+  <p class="s">快速對答案：n = n* + d₁s₁ / (d₁ + s₁) × (P − P<sup>e</sup>)。這題 5×5 / (5+5) = 2.5 ✓，斜率 190 × 2.5 = 475 ✓</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s7">
+ <div class="dot">7</div>
+ <div class="txt">
+  <h2>理性預期：怎麼猜才不會錯</h2>
+  <p><b>理性預期</b>：用所有拿得到的資訊、照經濟模型去猜。偶爾會猜錯，但不會一直往同一邊錯。</p>
+  <p class="s">對比：適應性預期只看過去的物價，物價一直漲就會一直猜太低。</p>
+  <p>麻煩的是：天氣不會因為大家猜會下雨就下雨，<b>物價會</b>。P<sup>e</sup> 越高 → EAS 越往上 → 實際 P 越高。</p>
+  <p>所以要一直修正：先預期 AD（M<sup>s</sup>、G、T）→ 猜 P<sup>e</sup> → 模型算出 P → 拿 P 再猜……直到不再矛盾。</p>
+  <p class="key">理性預期的物價 = 預期的充分就業物價（AD<sup>e</sup> 和 AS 的交點）。</p>
+ </div>
+ <figure class="pic">
+  <div class="ctl"><button type="button" class="btn" id="again">用算出的 P 再猜</button><button type="button" class="btn ghost" id="reset">重來</button></div>
+  <div class="fig"><svg id="it" role="img" aria-label="理性預期的修正過程：AD 預期線、AS 與 EAS"></svg></div>
+  <p class="say" id="itm">第 2 次：猜 Pᵉ = 80 → 模型算出 P = 90，還差 10，矛盾！</p>
+  <div class="chips" id="chips"><span>60</span><i>→</i><span class="on">80</span></div>
+ </figure>
+</section>
+
+<section class="stop r" id="s8">
+ <div class="dot">8</div>
+ <div class="txt">
+  <h2>政策：料到的沒效，意外才有效</h2>
+  <p>看圖兩步：① 預期的 AD<sup>e</sup> 和 AS 的交點 → 決定 P<sup>e</sup>（EAS 畫在哪）。② 實際的 AD 和 EAS 的交點 → 實際的 P、Y。</p>
+  <ul>
+   <li><b>料到的</b> AD 變動：P 和 W 同比例變，Y、n、u、W/P 都不變。</li>
+   <li><b>沒料到的</b> AD 上升：P↑ 但小於 AD 的漲幅；Y↑、n↑、u 低於自然率；W↑ 但比 P 少 → W/P↓。</li>
+   <li>意外的 AD 漲幅 ≈ P 的漲幅 + Y 的漲幅。EAS 越陡，越多變成漲價。</li>
+  </ul>
+  <p class="key">政策無效性命題：料得到的（系統性）政策，連短期都改變不了產出和就業。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="polTabs" role="group" aria-label="政策情境">
+   <button type="button" data-k="ant" aria-pressed="true">預告多印 10%</button>
+   <button type="button" data-k="sur" aria-pressed="false">突襲多印 10%</button>
+   <button type="button" data-k="cut" aria-pressed="false">突襲少印 10%</button>
+   <button type="button" data-k="stag" aria-pressed="false">以為 +10%，只 +3%</button>
+  </div>
+  <div class="fig"><svg id="pol" role="img" aria-label="AD 與 EAS 的政策圖"></svg></div>
+  <div class="read">
+   <div><span>物價 P</span><b id="rP">+10.0%</b></div>
+   <div><span>產出 Y</span><b id="rY">不變</b></div>
+   <div><span>實質工資 W/P</span><b id="rW">不變</b></div>
+   <div><span>失業率 u</span><b id="rU">= u*</b></div>
+  </div>
+  <div class="say" id="polSay">
+   <p data-s="ant">大家料到 → Pᵉ 先升到 110，EAS 上移到 EAS₁；AD₁ 剛好交在 Y* 正上方（A → B）。只有物價和工資漲。</p>
+   <p data-s="sur">沒人料到 → Pᵉ 還是 100，EAS₀ 不動；AD 右移，沿著 EAS₀ 走到 B：P、Y 一起增加，P 漲不到 10%。</p>
+   <p data-s="cut">意外少印 → AD 左移，沿著 EAS₀ 走到 B：P、Y 一起減少，失業高於自然率。</p>
+   <p data-s="stag">大家以為多印 10% → Pᵉ = 110，EAS 上移；實際只多 3%，AD₁ 不夠高 → P 上升、Y 卻下降：停滯性通膨。</p>
+  </div>
+  <p class="s note">數字來自示意模型（EAS 斜率固定），重點是方向。</p>
+ </figure>
+ <div class="wide">
+  <h3>新興古典能解釋的三個現象（講義第 7 節）</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>看到的現象</th><th>新興古典怎麼解釋</th><th>上圖按</th></tr></thead>
+   <tbody>
+    <tr><th>P、Y 同方向動（順循環）＝ 菲力浦曲線的 π、u 負相關</th><td>貨幣隨機忽多忽少，意外讓經濟沿著 EAS 上下走</td><td>突襲多印／突襲少印</td></tr>
+    <tr><th>P 變、Y 不變</th><td>完全料到的 AD 變動</td><td>預告多印</td></tr>
+    <tr><th>P↑、Y↓：π、u 都高（停滯性通膨）</th><td>大家預期貨幣大增，實際增加得少（ΔM<sup>s</sup> − ΔM<sup>e</sup> &lt; 0）</td><td>以為 +10%，只 +3%</td></tr>
+   </tbody>
+  </table></div>
+  <p class="box">菲力浦曲線錯了嗎？沒有：預期通膨 π<sup>e</sup> 升高 → 短期菲力浦曲線整條往上移，所以可以同時高通膨、高失業。古典模型解釋不了 P、Y 一起動，新興古典三種都說得通。</p>
+ </div>
+</section>
+
+<section class="stop r" id="s9">
+ <div class="dot">9</div>
+ <div class="txt">
+  <h2>課本補充（Froyen 第 11 章）</h2>
+  <h3>三派比一比</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>凱因斯學派</th><th>貨幣學派</th><th>新興古典</th></tr></thead>
+   <tbody>
+    <tr><th>預期</th><td>看過去，短期 P<sup>e</sup> 固定</td><td>看過去（適應性預期）</td><td>向前看（理性預期）</td></tr>
+    <tr><th>印鈔，短期產出</th><td>增加</td><td>增加</td><td>料到的不變，意外的才增加</td></tr>
+    <tr><th>政府該不該管景氣</th><td>要積極管</td><td>不要權衡，照固定法則</td><td>不必：料得到的政策沒用</td></tr>
+   </tbody>
+  </table></div>
+  <p class="key">新興古典 = 理性預期 + 市場隨時結清 → 料得到的政策沒用。</p>
+ </div>
+ <figure class="pic">
+  <h3>凱因斯學派的三個反駁</h3>
+  <div class="crit">
+   <div><p><b>① 持續性</b>：意外頂多騙人一陣子，大蕭條怎麼會連續十年高失業？</p><p class="s">新興古典回應：調整成本、存貨、找工作都要時間。</p></div>
+   <div><p><b>② 資訊太理想</b>：一般人蒐集資訊要花成本，不可能跟央行一樣清楚。</p><p class="s">回應：模型本來就是簡化，總比只看過去合理。</p></div>
+   <div><p><b>③ 勞動市場不是拍賣</b>：工資靠長期契約，不會每期調整（Okun：看不見的握手）。</p><p class="s">回應：契約存在，但工時等條件可以調整。</p></div>
+  </div>
+ </figure>
+</section>
+
+<section class="stop a" id="quiz">
+ <div class="dot">測</div>
+ <div class="txt wide">
+  <h2>暖身：6 題小測驗</h2>
+  <p><span id="score">每題點一個答案</span>　<button type="button" class="btn ghost" id="redo">重做</button></p>
+ </div>
+ <div class="quiz wide">
+  <div class="q" data-a="1"><p>1. 央行事先公布「下個月多印 10% 鈔票」，大家都相信。產出 Y 會？</p><div class="opts"><button type="button">增加</button><button type="button">不變</button><button type="button">減少</button></div><p class="why" hidden>料到的政策：P、W 都漲 10%，W/P 不變 → Y 不變。</p></div>
+  <div class="q" data-a="1"><p>2. 物價意外上漲（P &gt; Pᵉ），老闆看到的實質工資 W/P 會？</p><div class="opts"><button type="button">上升</button><button type="button">下降</button><button type="button">不變</button></div><p class="why" hidden>W 漲得比 P 少 → W/P 下降 → 老闆多請人。</p></div>
+  <div class="q" data-a="0"><p>3. P &lt; Pᵉ 時出現的失業，新興古典認為是？</p><div class="opts"><button type="button">自願性失業</button><button type="button">非自願性失業</button></div><p class="why" hidden>市場仍然結清；勞工以為實質工資變低，自己不想做。</p></div>
+  <div class="q" data-a="1"><p>4. EAS：Y = 3750 + 475(P − Pᵉ)。大家都猜對時，Y = ？</p><div class="opts"><button type="button">475</button><button type="button">3750</button><button type="button">4225</button></div><p class="why" hidden>猜對 P = Pᵉ，括號是 0 → Y = Y* = 3750。</p></div>
+  <div class="q" data-a="1"><p>5. 大家以為貨幣會多 10%，結果只多 3%。最可能出現？</p><div class="opts"><button type="button">景氣過熱</button><button type="button">停滯性通膨</button><button type="button">完全沒影響</button></div><p class="why" hidden>Pᵉ 先漲太多，實際 AD 跟不上 → P↑、Y↓。</p></div>
+  <div class="q" data-a="1"><p>6. 理性預期的意思是「每次都猜對」嗎？</p><div class="opts"><button type="button">是</button><button type="button">不是</button></div><p class="why" hidden>偶爾會猜錯，但不會一直往同一邊錯；平均來說是對的。</p></div>
+ </div>
+</section>
+
+<section class="stop v" id="lv1">
+ <div class="dot">觀</div>
+ <div class="txt wide">
+  <h2>題目第 1 級：觀念題</h2>
+  <p>原網站題庫裡新興古典的 24 題，由簡到難分三級。選擇題先選再看解說；申論題先想 3 個重點，再打開對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 3</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q1">
+   <div class="qm"><b>1</b><span>題庫選擇 1</span><a href="#s3">複習第 3 站</a></div>
+   <p class="qt">新興古典的勞動市場，就業會偏離充分就業，關鍵的資訊假設是？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　廠商和勞工都不知道物價</button>
+    <button type="button">B　廠商知道實際的 W/P，勞工用預期的 W/Pᵉ 決定要不要工作</button>
+    <button type="button">C　勞工知道物價，廠商不知道自己產品的價格</button>
+    <button type="button">D　名目工資向下僵固，勞動市場無法結清</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>老闆看自己產品的價格就知道 P；勞工要買幾千種東西，只能猜 Pᵉ。兩邊算出的實質工資不同，就業才會被推動。</p>
+    <ul class="ex">
+     <li><b>A</b> 兩邊都用猜的 → 用同一個猜測，沒有落差。</li>
+     <li><b>C</b> 方向反了，知道 P 的是廠商。</li>
+     <li><b>D</b> 工資僵固、市場不結清是凱因斯的說法；新興古典的市場每期都結清。</li>
+    </ul>
+    <p class="key">老闆看 W/P，勞工看 W/Pᵉ。</p>
+   </details>
+  </article>
+  <article class="qa" id="q2">
+   <div class="qm"><b>2</b><span>題庫選擇 4</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">央行實施「完全料得到」的擴張性貨幣政策，新興古典認為短期結果是？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　產出和就業增加，物價不變</button>
+    <button type="button">B　產出和就業不變，物價和名目工資同比例上升</button>
+    <button type="button">C　實質工資下降，失業率低於自然失業率</button>
+    <button type="button">D　名目所得 P × Y 完全不變</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>大家料到 → Pᵉ 跟著漲 → EAS 往上移，新交點在 Y* 正上方。只有 P、W 漲。</p>
+    <ul class="ex">
+     <li><b>A</b> 物價不變、產出增加是凱因斯「物價固定」的情況。</li>
+     <li><b>C</b> 這是「沒料到」的突襲才會發生。</li>
+     <li><b>D</b> P 漲、Y 不變 → P × Y 會增加（第 7 題）。</li>
+    </ul>
+    <p class="key">料到的政策只改變名目的東西（P、W）。</p>
+   </details>
+  </article>
+  <article class="qa" id="q3">
+   <div class="qm"><b>3</b><span>Froyen 申論 1</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">什麼是理性預期？和前幾章「勞工用過去的物價來猜」有什麼不同？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>理性預期</b>：用所有拿得到的資訊（包括政策、經濟怎麼運作）來猜物價。</li>
+     <li>還是會猜錯，但錯誤是隨機的，不會一直錯在同一邊。</li>
+     <li><b>前幾章</b>：只用過去的物價猜（適應性預期），例如 Pᵉ = 去年的 P。</li>
+     <li><b>差別</b>：央行一宣布要多印錢，理性預期馬上調高 Pᵉ；只看過去的人要等物價真的漲了才慢慢追。</li>
+    </ul>
+    <p class="key">理性不是每次都猜對，而是不會一直往同一邊錯。</p>
+   </details>
+  </article>
+  <article class="qa" id="q4">
+   <div class="qm"><b>4</b><span>Froyen 申論 2</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">新興古典為什麼說凱因斯對物價預期的看法太「天真」？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>凱因斯模型的 Pᵉ 是看過去物價的經驗法則。</li>
+     <li>天真在於：明明有有用的資訊（例如央行宣布的政策），卻不拿來用。</li>
+     <li>物價一直漲時，只看過去就會一直猜太低，而且學不乖，不像會替自己打算的人。</li>
+    </ul>
+    <p class="key">天真 = 放著有用的資訊不用，一直犯同方向的錯。</p>
+   </details>
+  </article>
+  <article class="qa" id="q5">
+   <div class="qm"><b>5</b><span>題庫選擇 3</span><a href="#s7">複習第 7 站</a></div>
+   <p class="qt">為什麼「猜物價」和「猜明天天氣」不一樣？理性預期的物價 P*ᵉ 在哪裡？</p>
+   <div class="opts" data-a="0">
+    <button type="button">A　物價預期會改變實際物價；P*ᵉ 在預期的 AD（ADᵉ）和垂直 AS 的交點</button>
+    <button type="button">B　天氣比較難猜；P*ᵉ 等於去年的物價</button>
+    <button type="button">C　預期越高、實際物價越低；P*ᵉ 在 AD 和水平線的交點</button>
+    <button type="button">D　兩者沒差別；P*ᵉ 用過去三年的平均</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 A。</b>大家猜會下雨，雨不會因此變多；大家猜物價會漲 → 工資先漲 → EAS 上移 → 物價真的漲。所以要猜到「猜完不會矛盾」的那個價。</p>
+    <ul class="ex">
+     <li><b>B、D</b> 只看過去，是適應性預期。</li>
+     <li><b>C</b> 方向反了：Pᵉ 越高，實際 P 越高。</li>
+    </ul>
+    <p class="key">P*ᵉ = ADᵉ 和 AS 的交點（預期的充分就業物價）。</p>
+   </details>
+  </article>
+  <article class="qa" id="q6">
+   <div class="qm"><b>6</b><span>Froyen 申論 7</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">為什麼要在古典前面加一個「新」字？和第 3、4 章的古典模型差在哪？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>一樣</b>：個人追求最適、市場隨時結清，長期產出由供給面決定。</li>
+     <li><b>新 ①</b>：古典假設勞工完全知道物價 → AS 垂直；新興古典讓勞工要猜 Pᵉ（資訊不完全）→ 短期 EAS 正斜率。</li>
+     <li><b>新 ②</b>：用理性預期來猜。</li>
+     <li><b>結果</b>：能解釋景氣波動（沒料到的需求變動讓產出暫時偏離 Y*），古典做不到。</li>
+    </ul>
+    <p class="key">新興古典 = 古典 + 資訊不完全 + 理性預期。</p>
+   </details>
+  </article>
+  <article class="qa" id="q7">
+   <div class="qm"><b>7</b><span>Froyen 申論 6</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">料得到的貨幣供給增加，仍會讓「名目所得」增加。為什麼預期調整抵銷了實質效果，卻沒有抵銷名目效果？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>預期調整抵銷的是<b>實質</b>效果：Pᵉ 跟著 P 漲 → W 同比例漲 → W/P 不變 → 就業、產出不變。</li>
+     <li>它不會阻止物價上漲，反而是物價漲的原因：Pᵉ↑ → W↑ → EAS 上移 → P↑。</li>
+     <li>Y 不變、P 漲 10% → 名目所得 P × Y 也漲 10%，和 M 同比例。</li>
+    </ul>
+    <p class="key">預期只抵銷實質效果：M 漲 10% → P、W、P × Y 都漲 10%。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v" id="lv2">
+ <div class="dot">算</div>
+ <div class="txt wide">
+  <h2>第 2 級：計算題</h2>
+  <p>題庫的計算只有三種，都從「令 nᵈ = nˢ」或「令 AD = EAS」開始。先自己算、填答案，卡住再看步驟。</p>
+  <ul class="box tips">
+   <li><b>招式 1</b>　W − Pᵉ = (W − P) + (P − Pᵉ)，未知數只剩 W − P。</li>
+   <li><b>招式 2</b>　猜對（P = Pᵉ）→ Y = Y*。</li>
+   <li><b>招式 3</b>　理性預期題兩步走：用預期的 M 求 Pᵉ → 用實際的 M 和 EAS 求 P、Y。</li>
+  </ul>
+  <p class="s">W − P 算出負數沒關係（這類題目的 W、P 是取對數的寫法），看它變大或變小就好。「原題」連結可以到原網站做同一題。</p>
+  <div class="qbar"><output class="qsc">答對 0 / 10（選擇 2＋計算 8）</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q8">
+   <div class="qm"><b>8</b><span>計算・線性 EAS</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#eas-4FA3" target="_blank" rel="noopener">原題 #eas-4FA3 ↗</a></div>
+   <p class="qt">求物價完全符合預期時的充分就業產出 Y*。</p>
+   <span class="f">Y = 900 + 168n<br>nᵈ = 36 − 2(W − P)<br>nˢ = 20 + 6(W − Pᵉ)</span>
+   <form class="chk" data-ans="6276" data-hint="令 P = Pᵉ，先求 W − P。"><input aria-label="第 8 題的答案" placeholder="Y* = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>猜對 → P = Pᵉ</b><span class="s">W − Pᵉ 就等於 W − P，記成 x。</span></li>
+     <li><b>令 nᵈ = nˢ</b><span class="f">36 − 2x = 20 + 6x<br>16 = 8x → x = 2</span></li>
+     <li><b>代回求 n*</b><span class="f">n* = 36 − 2 × 2 = 32</span></li>
+     <li><b>代入生產函數</b><span class="f">Y* = 900 + 168 × 32 = 900 + 5376</span></li>
+    </ol>
+    <p class="ans">Y* = 6276</p>
+    <p class="key">求 Y* 就令 P = Pᵉ，變成一般的供需題。</p>
+   </details>
+  </article>
+  <article class="qa" id="q9">
+   <div class="qm"><b>9</b><span>計算・線性 EAS</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#eas-0151" target="_blank" rel="noopener">原題 #eas-0151 ↗</a></div>
+   <p class="qt">把 EAS 寫成 Y = Y* + α(P − Pᵉ)，求斜率 α。</p>
+   <span class="f">Y = 400 + 180n<br>nᵈ = 34 − 5(W − P)<br>nˢ = 24 + 5(W − Pᵉ)</span>
+   <form class="chk" data-ans="450" data-hint="把 W − Pᵉ 拆成 (W − P) + (P − Pᵉ)。"><input aria-label="第 9 題的答案" placeholder="α = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>拆開 W − Pᵉ</b><span class="f">W − Pᵉ = x + (P − Pᵉ)，x = W − P</span></li>
+     <li><b>令 nᵈ = nˢ，解 x</b><span class="f">34 − 5x = 24 + 5x + 5(P − Pᵉ)<br>x = 1 − 0.5(P − Pᵉ)</span></li>
+     <li><b>代回求 n</b><span class="f">n = 34 − 5x = 29 + 2.5(P − Pᵉ)</span></li>
+     <li><b>代入生產函數</b><span class="f">Y = 400 + 180 × [29 + 2.5(P − Pᵉ)]<br>= 5620 + 450(P − Pᵉ)</span></li>
+    </ol>
+    <p class="ans">α = 450（Y* = 5620）</p>
+    <p class="s">快速對答案：α = 180 × (5 × 5) ÷ (5 + 5) = 180 × 2.5 = 450 ✓（5、5 是兩條式子括號前的係數）</p>
+    <p class="key">α = 生產函數斜率 × d·s ÷ (d + s)。</p>
+   </details>
+  </article>
+  <article class="qa" id="q10">
+   <div class="qm"><b>10</b><span>題庫選擇 2</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">講義例題 Y = 900 + 190n、nᵈ = 10 − 5(W − P)、nˢ = 20 + 5(W − Pᵉ)，EAS 是？</p>
+   <div class="opts" data-a="0">
+    <button type="button">A　Y = 3750 + 475(P − Pᵉ)</button>
+    <button type="button">B　Y = 2850 + 190(P − Pᵉ)</button>
+    <button type="button">C　Y = 3750 + 950(P − Pᵉ)</button>
+    <button type="button">D　Y = 1900 + 475(P − Pᵉ)</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 A。</b>用前兩題的方法：</p>
+    <ul class="ex">
+     <li>Y*：令 P = Pᵉ → 10 − 5x = 20 + 5x → x = −1 → n* = 15 → Y* = 900 + 190 × 15 = 3750。</li>
+     <li>α = 190 × (5 × 5) ÷ (5 + 5) = 190 × 2.5 = 475。</li>
+     <li><b>B</b> 2850 = 190 × 15，忘了加 900；斜率也沒乘 2.5。</li>
+     <li><b>C</b> 950 = 190 × 5，乘錯數（要乘 2.5）。</li>
+     <li><b>D</b> Y* 算錯。</li>
+    </ul>
+    <p class="key">截距看 P = Pᵉ，斜率 = 190 × 2.5。</p>
+   </details>
+  </article>
+  <article class="qa" id="q11">
+   <div class="qm"><b>11</b><span>計算・物價驚奇</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#surprise-30AA" target="_blank" rel="noopener">原題 #surprise-30AA ↗</a></div>
+   <p class="qt">勞工預期 Pᵉ = 30，物價意外變成 P = 36。求廠商面對的實際實質工資 W − P。</p>
+   <span class="f">Y = 200 + 60n<br>nᵈ = 29 − 3(W − P)<br>nˢ = 23 + 3(W − Pᵉ)</span>
+   <form class="chk" data-ans="-2" data-hint="P − Pᵉ = 6，所以 W − Pᵉ = x + 6。"><input aria-label="第 11 題的答案" placeholder="W − P = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>先算猜錯多少</b><span class="f">P − Pᵉ = 36 − 30 = 6<br>W − Pᵉ = x + 6（x = W − P）</span></li>
+     <li><b>令 nᵈ = nˢ</b><span class="f">29 − 3x = 23 + 3(x + 6) = 41 + 3x</span></li>
+     <li><b>移項</b><span class="f">29 − 41 = 6x → x = −2</span></li>
+    </ol>
+    <p class="ans">W − P = −2</p>
+    <p class="s">對照：猜對時 29 − 3x = 23 + 3x → x = 1。物價意外上漲，實質工資從 1 降到 −2，老闆覺得請人變便宜。</p>
+    <p class="key">P &gt; Pᵉ → 實際實質工資下降。</p>
+   </details>
+  </article>
+  <article class="qa" id="q12">
+   <div class="qm"><b>12</b><span>計算・物價驚奇</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#surprise-426C" target="_blank" rel="noopener">原題 #surprise-426C ↗</a></div>
+   <p class="qt">Pᵉ = 30，實際 P = 42。求實際總產出 Y。</p>
+   <span class="f">Y = 200 + 50n<br>nᵈ = 32 − 3(W − P)<br>nˢ = 20 + 3(W − Pᵉ)</span>
+   <form class="chk" data-ans="2400" data-hint="先求 W − P，再求 n，最後代進 Y。"><input aria-label="第 12 題的答案" placeholder="Y = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>猜錯多少</b><span class="f">P − Pᵉ = 12，W − Pᵉ = x + 12</span></li>
+     <li><b>令 nᵈ = nˢ</b><span class="f">32 − 3x = 20 + 3(x + 12) = 56 + 3x<br>−24 = 6x → x = −4</span></li>
+     <li><b>代回求 n</b><span class="f">n = 32 − 3 × (−4) = 44</span></li>
+     <li><b>代入生產函數</b><span class="f">Y = 200 + 50 × 44 = 2400</span></li>
+    </ol>
+    <p class="ans">Y = 2400</p>
+    <p class="s">對照：猜對時 n* = 26、Y* = 1500。物價意外高了 12，產出多了 900（過度充分就業）。</p>
+    <p class="key">順序固定：W − P → n → Y。</p>
+   </details>
+  </article>
+  <article class="qa" id="q13">
+   <div class="qm"><b>13</b><span>計算・物價驚奇</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#surprise-7E52" target="_blank" rel="noopener">原題 #surprise-7E52 ↗</a></div>
+   <p class="qt">Pᵉ = 20，實際 P = 16（比預期低）。求實際就業量 n。</p>
+   <span class="f">Y = 200 + 70n<br>nᵈ = 30 − 2(W − P)<br>nˢ = 22 + 2(W − Pᵉ)</span>
+   <form class="chk" data-ans="22" data-hint="P − Pᵉ = −4，負號別丟。"><input aria-label="第 13 題的答案" placeholder="n = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>猜錯多少</b><span class="f">P − Pᵉ = 16 − 20 = −4<br>W − Pᵉ = x − 4</span></li>
+     <li><b>令 nᵈ = nˢ</b><span class="f">30 − 2x = 22 + 2(x − 4) = 14 + 2x<br>16 = 4x → x = 4</span></li>
+     <li><b>代回求 n</b><span class="f">n = 30 − 2 × 4 = 22</span></li>
+    </ol>
+    <p class="ans">n = 22</p>
+    <p class="s">對照：猜對時 x = 2、n* = 26。物價意外低 → 實質工資升到 4、就業掉到 22：失業（新興古典說是自願性的）。</p>
+    <p class="key">P &lt; Pᵉ → 實質工資上升、就業下降。</p>
+   </details>
+  </article>
+  <article class="qa" id="q14">
+   <div class="qm"><b>14</b><span>計算・理性預期物價</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#reprice-8673" target="_blank" rel="noopener">原題 #reprice-8673 ↗</a></div>
+   <p class="qt">貨幣 M = 350 + ε，ε 是平均為 0 的隨機衝擊（這期實際開出 ε = −20）。求理性預期物價 P*ᵉ。</p>
+   <span class="f">EAS：Y = 900 + 50(P − Pᵉ)<br>AD：Y = 1600 + 4M − 30P</span>
+   <form class="chk" data-ans="70" data-hint="用預期的 M = 350，令 Y = 900。"><input aria-label="第 14 題的答案" placeholder="P*ᵉ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>大家預期的貨幣</b><span class="f">Mᵉ = 350（ε 平均是 0）</span><span class="s">實際的 ε = −20 事前不知道，這題用不到。</span></li>
+     <li><b>預期的 AD</b><span class="f">Y = 1600 + 4 × 350 − 30P = 3000 − 30P</span></li>
+     <li><b>猜對時 Y = Y* = 900</b><span class="f">3000 − 30P = 900 → 30P = 2100</span></li>
+    </ol>
+    <p class="ans">P*ᵉ = 70</p>
+    <p class="key">P*ᵉ = 預期的 AD 和 Y* 的交點。</p>
+   </details>
+  </article>
+  <article class="qa" id="q15">
+   <div class="qm"><b>15</b><span>計算・理性預期物價</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#reprice-EC9C" target="_blank" rel="noopener">原題 #reprice-EC9C ↗</a></div>
+   <p class="qt">M = 200 + ε（ε 平均為 0），這期實際 ε = +28（M = 228）。求衝擊後的實際物價 P。</p>
+   <span class="f">EAS：Y = 1400 + 50(P − Pᵉ)<br>AD：Y = 2600 + 5M − 20P</span>
+   <form class="chk" data-ans="112" data-hint="先用 M = 200 求 Pᵉ。"><input aria-label="第 15 題的答案" placeholder="P = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>先求 Pᵉ（用預期的 M = 200）</b><span class="f">2600 + 1000 − 20P = 1400 → Pᵉ = 110</span></li>
+     <li><b>實際的 AD（M = 228）</b><span class="f">Y = 2600 + 1140 − 20P = 3740 − 20P</span></li>
+     <li><b>EAS 代入 Pᵉ = 110</b><span class="f">Y = 1400 + 50(P − 110) = 50P − 4100</span></li>
+     <li><b>令 AD = EAS</b><span class="f">3740 − 20P = 50P − 4100<br>7840 = 70P → P = 112</span></li>
+    </ol>
+    <p class="ans">P = 112（Y = 1500）</p>
+    <p class="s">意外多印 → P 比預期高 2，Y 比 Y* 多 100。</p>
+    <p class="key">兩步走：預期的 M 求 Pᵉ → 實際的 M 和 EAS 求 P。</p>
+   </details>
+  </article>
+  <article class="qa" id="q16">
+   <div class="qm"><b>16</b><span>計算・理性預期物價</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#reprice-3981" target="_blank" rel="noopener">原題 #reprice-3981 ↗</a></div>
+   <p class="qt">M = 400 + ε（ε 平均為 0），這期實際 ε = −12（M = 388）。求衝擊後的實際產出 Y。</p>
+   <span class="f">EAS：Y = 1000 + 40(P − Pᵉ)<br>AD：Y = 800 + 5M − 20P</span>
+   <form class="chk" data-ans="960" data-hint="先求 Pᵉ = 90，再解 AD = EAS 的 P。"><input aria-label="第 16 題的答案" placeholder="Y = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>先求 Pᵉ（M = 400）</b><span class="f">800 + 2000 − 20P = 1000 → Pᵉ = 90</span></li>
+     <li><b>實際的 AD（M = 388）</b><span class="f">Y = 800 + 1940 − 20P = 2740 − 20P</span></li>
+     <li><b>EAS 代入 Pᵉ = 90</b><span class="f">Y = 1000 + 40(P − 90) = 40P − 2600</span></li>
+     <li><b>令 AD = EAS</b><span class="f">2740 − 20P = 40P − 2600<br>5340 = 60P → P = 89</span></li>
+     <li><b>代回求 Y</b><span class="f">Y = 2740 − 20 × 89 = 960</span></li>
+    </ol>
+    <p class="ans">Y = 960</p>
+    <p class="s">意外少印 → P 比預期低 1、Y 比 Y* 少 40（衰退）。</p>
+    <p class="key">問 Y 也要先求 P，再代回 AD 或 EAS。</p>
+   </details>
+  </article>
+  <article class="qa" id="q17">
+   <div class="qm"><b>17</b><span>題庫選擇 5</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">新興古典怎麼用 AD–EAS 解釋停滯性通膨（物價漲、產出跌）？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　貨幣完全料得到地維持零成長</button>
+    <button type="button">B　大家預期貨幣大幅增加，實際只增加一點（ΔMˢ − ΔMᵉ &lt; 0）</button>
+    <button type="button">C　實際貨幣成長遠高於預期（ΔMˢ − ΔMᵉ &gt; 0）</button>
+    <button type="button">D　名目工資僵固，很難往下調</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>預期多印很多 → Pᵉ 大漲 → EAS 大幅上移；實際 AD 只右移一點 → 交點：P 比原來高、Y 比 Y* 低。</p>
+    <ul class="ex">
+     <li><b>A</b> 料得到的零成長 → 什麼都不變。</li>
+     <li><b>C</b> 意外多印 → P、Y 一起漲（過熱），不是停滯。</li>
+     <li><b>D</b> 工資僵固是凱因斯的說法。</li>
+    </ul>
+    <p class="key">停滯性通膨 = 實際的貨幣比預期的少。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v end" id="lv3">
+ <div class="dot">論</div>
+ <div class="txt wide">
+  <h2>第 3 級：申論題</h2>
+  <p>不用寫很長：寫 3 個重點，最後一句結論。先自己想，再打開「得分重點」對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 1</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q18">
+   <div class="qm"><b>18</b><span>Froyen 申論 3</span><a href="#s9">複習第 9 站</a></div>
+   <p class="qt">新興古典對凱因斯正統學派的主要批評是什麼？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>基礎太隨便</b>：消費函數、貨幣需求是經驗法則，不是從個人最適化推出來的。</li>
+     <li><b>預期太天真</b>：Pᵉ 只看過去物價，放著有用的資訊不用。</li>
+     <li><b>工資僵固說不通</b>：他們相信包括勞動市場在內，市場都會結清。</li>
+     <li><b>主張</b>：好模型要守兩條：個人最適化、市場結清。再加上理性預期，料得到的需求政策就沒效，只有意外會讓產出偏離。</li>
+    </ul>
+    <p class="key">最適化 + 市場結清 + 理性預期 → 系統性政策無效。</p>
+   </details>
+  </article>
+  <article class="qa" id="q19">
+   <div class="qm"><b>19</b><span>Froyen 申論 5</span><a href="#s9">複習第 9 站</a></div>
+   <p class="qt">比較新興古典和貨幣學派：用總需求政策來穩定產出，有沒有效？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>結論一樣</b>：都反對積極干預，主張照固定規則（例如貨幣固定成長）。</li>
+     <li><b>貨幣學派</b>：短期有效（勞工用過去的物價猜，會暫時被騙），但時間落後長、效果不穩，常常幫倒忙。</li>
+     <li><b>新興古典</b>：料得到的政策連短期都沒效；意外的才有效，但沒辦法有系統地用，因為衝擊沒人料得到，政府也一樣。</li>
+    </ul>
+    <p class="key">貨幣學派：做不好；新興古典：做了沒用。</p>
+   </details>
+  </article>
+  <article class="qa" id="q20">
+   <div class="qm"><b>20</b><span>Froyen 申論 4</span><a href="#s9">複習第 9 站</a></div>
+   <p class="qt">凱因斯學派怎麼看理性預期？對穩定政策的效果有什麼影響？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>同意一半</b>：只看過去物價確實太天真（1970 年後通膨又高又不穩，更明顯）。</li>
+     <li><b>但假設太誇張</b>：蒐集、處理資訊有成本，一般勞工不會用「所有」資訊，也不懂整個模型；長期也許成立，短期不成立。</li>
+     <li><b>所以</b>：短期預期不完全理性 → 連系統性的需求變動也會影響產出 → 穩定政策有用。</li>
+     <li><b>而且</b>：政府掌握的資訊比民眾多，可以抵銷民眾沒料到的需求變動。</li>
+    </ul>
+    <p class="key">凱因斯：理性預期只適合長期，短期政策仍然有效。</p>
+   </details>
+  </article>
+  <article class="qa" id="q21">
+   <div class="qm"><b>21</b><span>Froyen 申論 8</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">評論：「系統性貨幣政策影響不了實質產出；但政府支出直接影響總需求，所以不管有沒有被料到，都會影響產出和就業。」</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>不同意</b>（在新興古典模型裡）。</li>
+     <li>料得到的 G↑：AD 右移，但大家也料到 → Pᵉ 跟著漲 → EAS 上移 → 只有 P 上升，Y、n 留在 Y*、n*。</li>
+     <li>重點不是「直接或間接影響 AD」，而是<b>有沒有被料到</b>：產出只對 P − Pᵉ 有反應。</li>
+     <li>只有意外的 G 變動才會暫時改變產出。（G↑ 還會推高利率、排擠民間投資，改變產出的組成。）</li>
+    </ul>
+    <p class="key">料得到的財政政策，和料得到的貨幣政策一樣無效。</p>
+   </details>
+  </article>
+  <article class="qa" id="q22">
+   <div class="qm"><b>22</b><span>Froyen 申論 9</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">供給衝擊（例如油價大漲）在新興古典模型中，會怎麼影響物價和實質產出？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>油價漲 → 同樣的勞工生產得比較少（MPN↓）→ 勞動需求左移 → 充分就業產出 Y* 下降。</li>
+     <li>垂直 AS（連同 EAS）左移 → <b>P↑、Y↓</b>。</li>
+     <li>這是實質衝擊：就算大家都料到，產出還是會下降，不是因為猜錯。</li>
+     <li>需求政策救不了：料得到的擴張只會讓 P 更高。</li>
+    </ul>
+    <p class="key">供給衝擊移動 Y* 本身；需求衝擊只有沒料到時才讓 Y 偏離 Y*。</p>
+   </details>
+  </article>
+  <article class="qa" id="q23">
+   <div class="qm"><b>23</b><span>Froyen 申論 10</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">小布希政府調降勞動所得稅、股利稅和資本利得稅。在新興古典模型中，總體效果是什麼？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>勞動所得稅↓</b>：稅後實質工資↑ → 勞動供給右移 → 就業、Y* 增加。</li>
+     <li><b>股利稅、資本利得稅↓</b>：儲蓄和投資的報酬↑ → 資本累積 → MPN↑、勞動需求右移 → Y* 再增加（比較長期）。</li>
+     <li>這些都是<b>供給面</b>：垂直 AS 右移 → 產出增加，物價有往下的壓力。</li>
+     <li><b>需求面</b>：可支配所得↑讓 AD 右移，料得到的部分只推高物價，不影響產出。</li>
+    </ul>
+    <p class="key">新興古典裡，減稅要透過供給面才會增加產出。</p>
+   </details>
+  </article>
+  <article class="qa" id="q24">
+   <div class="qm"><b>24</b><span>題庫選擇 6</span><a href="#s9">複習第 9 站</a></div>
+   <p class="qt">Sargent 和 Wallace（1981）對 1980 年代美國巨額財政赤字的著名論點是？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　赤字可以永遠靠發公債，和貨幣政策無關</button>
+    <button type="button">B　可信的不通膨貨幣政策，不能和長期巨額赤字並存，赤字終究會逼央行印鈔</button>
+    <button type="button">C　財政赤字短期能有效消除非自願失業</button>
+    <button type="button">D　只有減稅會造成通膨，增加政府支出不會</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>赤字越來越大，總有一天要靠央行印鈔來補 → 通膨。大家用理性預期看穿這點，就不相信央行「不會通膨」的承諾。</p>
+    <ul class="ex">
+     <li><b>A</b> 剛好相反：赤字最後會拖累貨幣政策。</li>
+     <li><b>C</b> 新興古典不認為需求政策能有系統地降低失業。</li>
+     <li><b>D</b> 沒有這種說法。</li>
+    </ul>
+    <p class="key">先管好赤字，央行的抗通膨才可信。</p>
+   </details>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <p>依 HT5 講義與 Froyen 第 11 章的觀念重新寫成的簡短解說（不含講義原文）｜題目取自原網站的實戰題庫，Froyen 習題為意譯｜2026-12-09</p>
+ <p>更完整的版本：<a href="https://ethan78855-code.github.io/macro-modern-schools/new-classical.html">原本的新興古典網頁</a>・<a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html">實戰題庫</a></p>
+</footer>
+
+<script>
+{
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const fmt = v => String(Math.round(v * 100) / 100);
+const pct = v => Math.abs(v) < 0.05 ? '不變' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+let uid = 0;
+
+/* ---------- tiny chart kit: data → pixels at real size ---------- */
+function chart(svg, cfg) {
+  const clip = 'clip' + (uid++);
+  let st = cfg.st;
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const nar = W < 420;
+    const m = { l: nar ? 36 : 46, r: cfg.mr[nar ? 1 : 0], t: 30, b: 30 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const [x0, x1] = cfg.x, [y0, y1] = cfg.y;
+    const g = { m, pw, ph, nar, W, clip, x: cfg.x, y: cfg.y, labs: [], ticks: [],
+      X: v => m.l + (v - x0) / (x1 - x0) * pw,
+      Y: v => m.t + (y1 - v) / (y1 - y0) * ph };
+    const body = cfg.paint(g, st);
+    svg.innerHTML = `<defs><clipPath id="${clip}"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>`
+      + `<path class="ax" d="M${m.l} ${m.t - 12}V${m.t + ph}H${m.l + pw + 12}"/>`
+      + `<text x="${m.l - 8}" y="${m.t - 12}" text-anchor="end">${cfg.yl}</text>`
+      + `<text x="${m.l + pw + 12}" y="${m.t + ph + 24}" text-anchor="end">${cfg.xl}</text>`
+      + body + ticksSVG(g) + labsSVG(g);
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+  return { set(v) { st = v; draw(); } };
+}
+function path(g, f) {
+  const [a, b] = g.x, [y0, y1] = g.y, span = y1 - y0;
+  let d = '';
+  for (let i = 0; i <= 64; i++) {
+    const v = a + (b - a) * i / 64;
+    const w = Math.max(y0 - span, Math.min(y1 + span, f(v)));
+    d += (i ? 'L' : 'M') + g.X(v).toFixed(1) + ' ' + g.Y(w).toFixed(1);
+  }
+  return d;
+}
+function curve(g, f, cls, text) {
+  if (text) endLab(g, f, text, cls);
+  return `<path class="c ${cls}" d="${path(g, f)}" clip-path="url(#${g.clip})"/>`;
+}
+function endLab(g, f, text, cls) {
+  const [x0, x1] = g.x, [y0, y1] = g.y, v = f(x1), muted = cls.includes('old');
+  if (v >= y0 && v <= y1) { g.labs.push({ side: 'r', x: g.X(x1) + 6, y: g.Y(v) + 5, text, cls, muted }); return; }
+  if (v < y1) return;
+  let lo = x0, hi = x1;
+  for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (f(mid) > y1) hi = mid; else lo = mid; }
+  g.labs.push({ side: 't', x: g.X(hi), y: g.m.t - 12, text, cls, muted });
+}
+function vline(g, xv, text) {
+  g.labs.push({ side: 't', x: g.X(xv), y: g.m.t - 12, text, cls: 'as', muted: false });
+  return `<path class="c as" d="M${g.X(xv).toFixed(1)} ${g.m.t}V${g.m.t + g.ph}"/>`;
+}
+function guide(g, xv, yv, h = true, v = true) {
+  const x = g.X(xv).toFixed(1), y = g.Y(yv).toFixed(1);
+  let d = '';
+  if (h) d += `M${g.m.l} ${y}H${x}`;
+  if (v) d += `M${x} ${y}V${g.m.t + g.ph}`;
+  return `<path class="gd" d="${d}"/>`;
+}
+function point(g, xv, yv, text, o = {}) {
+  const x = g.X(xv), y = g.Y(yv);
+  let s = `<circle class="pt${o.old ? ' old' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${o.old ? 5 : 6.5}"/>`;
+  if (text) s += `<text x="${(x + (o.dx ?? 12)).toFixed(1)}" y="${(y + (o.dy ?? 5)).toFixed(1)}" text-anchor="${o.a || 'start'}"${o.old ? ' class="tm"' : ''}>${text}</text>`;
+  return s;
+}
+const tick = (g, axis, v, text, muted = false) => g.ticks.push({ axis, v, text, muted });
+function ticksSVG(g) {
+  /* ticks keep the order they were added (first = most important); a clashing one slides aside */
+  let s = '';
+  const PX = [], PY = [];
+  for (const t of g.ticks.filter(t => t.axis === 'x')) {
+    const w = t.text.length * 8 + 6;
+    let x = g.X(t.v);
+    for (const p of PX) if (Math.abs(x - p.x) < (w + p.w) / 2) x = t.v < p.v ? p.x - (w + p.w) / 2 : p.x + (w + p.w) / 2;
+    if (x - w / 2 < g.m.l - 6 || x + w / 2 > g.m.l + g.pw + 6) continue;
+    PX.push({ x, w, v: t.v });
+    s += `<text x="${x.toFixed(1)}" y="${g.m.t + g.ph + 19}" text-anchor="middle"${t.muted ? ' class="tm"' : ''}>${t.text}</text>`;
+  }
+  for (const t of g.ticks.filter(t => t.axis === 'y')) {
+    let y = g.Y(t.v) + 5;
+    for (const p of PY) if (Math.abs(y - p.y) < 15) y = t.v > p.v ? p.y - 15 : p.y + 15;
+    PY.push({ y, v: t.v });
+    s += `<text x="${g.m.l - 7}" y="${y.toFixed(1)}" text-anchor="end"${t.muted ? ' class="tm"' : ''}>${t.text}</text>`;
+  }
+  return s;
+}
+function labsSVG(g) {
+  const est = t => t.length * 8.5 + 6;
+  const R = [], T = [];
+  for (const l of g.labs.filter(l => l.side === 'r' && !l.muted).sort((a, b) => a.y - b.y)) {
+    for (const p of R) if (Math.abs(l.y - p.y) < 15) l.y = p.y + 15;
+    R.push(l);
+  }
+  for (const l of g.labs.filter(l => l.side === 'r' && l.muted)) if (R.every(p => Math.abs(l.y - p.y) >= 15)) R.push(l);
+  for (const l of g.labs.filter(l => l.side === 't' && !l.muted).sort((a, b) => a.x - b.x)) {
+    l.w = est(l.text);
+    l.x = Math.min(l.x, g.W - l.w / 2 - 2);
+    for (const p of T) if (Math.abs(l.x - p.x) < (l.w + p.w) / 2 + 4) l.x = p.x + (l.w + p.w) / 2 + 4;
+    T.push(l);
+  }
+  for (const l of g.labs.filter(l => l.side === 't' && l.muted)) { l.w = est(l.text); if (T.every(p => Math.abs(l.x - p.x) >= (l.w + p.w) / 2 + 4)) T.push(l); }
+  const tx = (l, a) => `<text x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" text-anchor="${a}" class="t-${l.cls.split(' ')[0]}${l.muted ? ' tm' : ''}">${l.text}</text>`;
+  return R.map(l => tx(l, 'start')).join('') + T.map(l => tx(l, 'middle')).join('');
+}
+function tabs(box, ch, say, extra) {
+  const bs = $$('button', box);
+  const set = k => {
+    bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    $$('[data-s]', say).forEach(p => { p.hidden = p.dataset.s !== k; });
+    ch.set(k);
+    if (extra) extra(k);
+  };
+  bs.forEach(b => b.addEventListener('click', () => set(b.dataset.k)));
+  return set;
+}
+
+/* ---------- station 4: labour market (W on n) ---------- */
+const nd = P => n => P + 10 - n, ns = Pe => n => Pe + n;
+const labC = chart($('#lab'), { x: [0, 10], y: [0, 17], xl: 'n', yl: 'W', mr: [86, 40], st: 'up', paint(g, k) {
+  const L = (a, b) => g.nar ? b : a;
+  let gd = '', c = '', p = '';
+  if (k === 'same') {
+    c = curve(g, nd(3), 'nd old', L('nᵈ(P₀)', 'nᵈ₀')) + curve(g, ns(3), 'ns old', L('nˢ(Pᵉ=P₀)', 'nˢ₀'))
+      + curve(g, nd(6), 'nd', L('nᵈ(P₁)', 'nᵈ₁')) + curve(g, ns(6), 'ns', L('nˢ(Pᵉ=P₁)', 'nˢ₁'));
+    gd = guide(g, 5, 8, true, false) + guide(g, 5, 11);
+    p = point(g, 5, 8, 'A', { old: true, dx: 0, dy: -12, a: 'middle' }) + point(g, 5, 11, 'A′', { dx: 0, dy: -12, a: 'middle' });
+    tick(g, 'x', 5, 'n*'); tick(g, 'y', 8, 'W*', true); tick(g, 'y', 11, 'W₁');
+  } else {
+    const up = k === 'up', P = up ? 6 : 0, n1 = up ? 6.5 : 3.5, w1 = up ? 9.5 : 6.5;
+    c = curve(g, nd(3), 'nd old', L('nᵈ(P₀)', 'nᵈ₀'))
+      + curve(g, nd(P), 'nd', up ? L('nᵈ(P₁)', 'nᵈ₁') : L('nᵈ(P₂)', 'nᵈ₂'))
+      + curve(g, ns(3), 'ns', L('nˢ(Pᵉ=P₀)', 'nˢ₀'));
+    gd = guide(g, 5, 8) + guide(g, n1, w1);
+    p = point(g, 5, 8, 'A', { old: true, dx: 0, dy: -12, a: 'middle' })
+      + point(g, n1, w1, up ? 'B' : 'C', up ? { dx: 0, dy: -12, a: 'middle' } : { dx: 0, dy: 24, a: 'middle' });
+    tick(g, 'x', 5, 'n*', true); tick(g, 'x', n1, up ? 'n₁' : 'n₂');
+    tick(g, 'y', 8, 'W*', true); tick(g, 'y', w1, up ? 'W₁' : 'W₂');
+  }
+  return gd + c + p;
+}});
+tabs($('#labTabs'), labC, $('#labSay'))('up');
+
+/* ---------- station 5: EAS vs vertical AS ---------- */
+const easC = chart($('#eas'), { x: [80, 120], y: [80, 120], xl: 'Y', yl: 'P', mr: [48, 40], st: 110, paint(g, pe) {
+  const e = p => y => p + (y - 100);
+  let c = vline(g, 100, 'AS');
+  if (pe !== 100) c += curve(g, e(100), 'eas old', '');
+  c += curve(g, e(pe), 'eas', 'EAS');
+  tick(g, 'x', 100, 'Y*'); tick(g, 'y', pe, 'Pᵉ');
+  if (pe !== 100) tick(g, 'y', 100, '100', true);
+  return guide(g, 100, pe, true, false) + c + point(g, 100, pe, 'P = Pᵉ', { dx: 12, dy: 22 });
+}});
+const peIn = $('#pe'), peOut = $('#peo'), easSay = $('#easSay');
+const easUpd = () => {
+  const v = +peIn.value;
+  peOut.textContent = v;
+  easC.set(v);
+  easSay.textContent = v === 100 ? 'Pᵉ = 100：EAS 和 AS 交在 P = 100。' : `Pᵉ = ${v}：整條 EAS 往${v > 100 ? '上' : '下'}移，和 AS 改交在 P = ${v}（淡色是 Pᵉ = 100 時的 EAS）。`;
+};
+peIn.addEventListener('input', easUpd);
+easUpd();
+
+/* ---------- station 7: guessing until no contradiction ---------- */
+const ade = y => (300 - y) / 2, eas2 = p => y => p + (y - 100) / 2;
+const itC = chart($('#it'), { x: [40, 180], y: [40, 125], xl: 'Y', yl: 'P', mr: [48, 40], st: { pe: 80, prev: 60 }, paint(g, s) {
+  const P = 50 + s.pe / 2, Yv = 300 - 2 * P, done = Math.abs(P - s.pe) < 0.05;
+  let c = vline(g, 100, 'AS') + curve(g, ade, 'ad', 'ADᵉ');
+  if (s.prev != null) c += curve(g, eas2(s.prev), 'eas old', '');
+  c += curve(g, eas2(s.pe), 'eas', 'EAS');
+  let p = done ? '' : `<circle class="ring" cx="${g.X(100).toFixed(1)}" cy="${g.Y(s.pe).toFixed(1)}" r="6"/>`;
+  p += point(g, Yv, P, '');
+  tick(g, 'x', 100, 'Y*');
+  if (done) tick(g, 'y', 100, '100');
+  else if (Math.abs(g.Y(P) - g.Y(s.pe)) < 16) tick(g, 'y', s.pe, 'Pᵉ');
+  else { tick(g, 'y', P, 'P'); tick(g, 'y', s.pe, 'Pᵉ'); }
+  return guide(g, 100, s.pe, true, false) + guide(g, Yv, P, true, false) + c + p;
+}});
+let seq = [60, 80];
+const itMsg = $('#itm'), chips = $('#chips'), again = $('#again');
+const itRender = () => {
+  const pe = seq[seq.length - 1], P = 50 + pe / 2, done = Math.abs(P - pe) < 0.05;
+  itC.set({ pe, prev: seq.length > 1 ? seq[seq.length - 2] : null });
+  chips.innerHTML = seq.map((v, i) => `<span${i === seq.length - 1 ? ' class="on"' : ''}>${fmt(v)}</span>`).join('<i>→</i>');
+  itMsg.textContent = done ? '猜 Pᵉ = 100 → 模型算出 P = 100，終於不矛盾：這就是理性預期的物價。'
+    : `第 ${seq.length} 次：猜 Pᵉ = ${fmt(pe)} → 模型算出 P = ${fmt(P)}，還差 ${fmt(P - pe)}，矛盾！`;
+  again.disabled = done;
+};
+again.addEventListener('click', () => {
+  let P = 50 + seq[seq.length - 1] / 2;
+  if (100 - P < 0.5) P = 100;
+  seq.push(P);
+  itRender();
+});
+$('#reset').addEventListener('click', () => { seq = [60]; itRender(); });
+itRender();
+
+/* ---------- station 8: AD–EAS policy scenarios ---------- */
+const AL = 0.7, ad = M => y => 100 * M / y, eas = Pe => y => Pe + (y - 100) / AL;
+const solve = (M, Pe) => { const b = 100 - AL * Pe, P = (-b + Math.sqrt(b * b + 400 * AL * M)) / (2 * AL); return { P, Y: 100 * M / P }; };
+const SC = {
+  ant: { Me: 110, M: 110, w: '不變', u: '= u*' },
+  sur: { Me: 100, M: 110, w: '↓ 下降', u: '低於 u*' },
+  cut: { Me: 100, M: 90, w: '↑ 上升', u: '高於 u*' },
+  stag: { Me: 110, M: 103, w: '↑ 上升', u: '高於 u*' }
+};
+const polC = chart($('#pol'), { x: [88, 112], y: [80, 120], xl: 'Y', yl: 'P', mr: [56, 44], st: 'ant', paint(g, k) {
+  const s = SC[k], r = solve(s.M, s.Me);
+  let c = vline(g, 100, 'AS') + curve(g, ad(100), 'ad old', 'AD₀') + curve(g, eas(100), s.Me === 100 ? 'eas' : 'eas old', 'EAS₀');
+  if (s.Me !== 100) c += curve(g, eas(s.Me), 'eas', 'EAS₁');
+  if (s.Me !== 100 && s.Me !== s.M) c += curve(g, ad(s.Me), 'ad dash', 'ADᵉ');
+  c += curve(g, ad(s.M), 'ad', s.M < 100 ? 'AD₂' : 'AD₁');
+  let p = point(g, 100, 100, 'A', { old: true, dx: -12, a: 'end' });
+  if (s.Me !== 100 && Math.abs(s.Me - r.P) > 0.05) p += `<circle class="ring" cx="${g.X(100).toFixed(1)}" cy="${g.Y(s.Me).toFixed(1)}" r="5"/>`;
+  p += point(g, r.Y, r.P, 'B', { dx: 12 });
+  tick(g, 'x', 100, 'Y*');
+  if (Math.abs(r.Y - 100) > 0.3) tick(g, 'x', r.Y, 'Y₁');
+  tick(g, 'y', 100, 'P₀', true); tick(g, 'y', r.P, 'P₁');
+  if (s.Me !== 100 && Math.abs(s.Me - r.P) > 0.3) tick(g, 'y', s.Me, 'Pᵉ');
+  return guide(g, 100, 100, true, false) + guide(g, r.Y, r.P) + c + p;
+}});
+tabs($('#polTabs'), polC, $('#polSay'), k => {
+  const s = SC[k], r = solve(s.M, s.Me);
+  $('#rP').textContent = pct(r.P - 100);
+  $('#rY').textContent = pct(r.Y - 100);
+  $('#rW').textContent = s.w;
+  $('#rU').textContent = s.u;
+})('ant');
+
+/* ---------- tables: label cells for the phone layout ---------- */
+$$('table.stack').forEach(t => {
+  const h = [...t.rows[0].cells].map(c => c.textContent.trim());
+  [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => { if (i) c.dataset.l = h[i]; }));
+});
+
+/* ---------- quiz ---------- */
+const score = $('#score'), qs = $$('.q');
+let right = 0, answered = 0;
+qs.forEach(q => {
+  const ans = +q.dataset.a, bs = $$('.opts button', q);
+  bs.forEach((b, i) => b.addEventListener('click', () => {
+    if (q.dataset.done) return;
+    q.dataset.done = '1';
+    bs.forEach((x, j) => { x.disabled = true; if (j === ans) x.classList.add('ok'); });
+    if (i === ans) right++; else b.classList.add('no');
+    answered++;
+    $('.why', q).hidden = false;
+    score.textContent = `答對 ${right} / ${answered} 題` + (answered === qs.length ? (right === qs.length ? '，全對！' : '，看完解說再重做一次') : '');
+  }));
+});
+$('#redo').addEventListener('click', () => {
+  right = 0; answered = 0; score.textContent = '每題點一個答案';
+  qs.forEach(q => {
+    delete q.dataset.done;
+    $('.why', q).hidden = true;
+    $$('.opts button', q).forEach(b => { b.disabled = false; b.classList.remove('ok', 'no'); });
+  });
+});
+
+/* ---------- question line: try first, then open the explanation ---------- */
+const num = s => {
+  s = s.replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[−–—]/g, '-').replace(/[\s,]/g, '');
+  const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/);
+  return m ? +m[1] / +m[2] : (s ? +s : NaN);
+};
+$$('.stop.v').forEach(sec => {
+  const opts = $$('.qa .opts', sec), forms = $$('.qa .chk', sec), dets = $$('.qa details', sec);
+  const sc = $('.qsc', sec), openB = $('[data-open]', sec), resetB = $('[data-reset]', sec);
+  const tot = opts.length + forms.length;
+  const upd = () => {
+    const ok = opts.filter(o => o.dataset.res === 'ok').length + forms.filter(f => f.dataset.ok).length;
+    sc.textContent = forms.length ? `答對 ${ok} / ${tot}（選擇 ${opts.length}＋計算 ${forms.length}）` : `選擇題答對 ${ok} / ${tot}`;
+  };
+  opts.forEach(o => {
+    const ans = +o.dataset.a, bs = $$('button', o);
+    bs.forEach((b, i) => b.addEventListener('click', () => {
+      if (o.dataset.res) return;
+      o.dataset.res = i === ans ? 'ok' : 'no';
+      bs.forEach((x, j) => { x.disabled = true; if (j === ans) x.classList.add('ok'); });
+      if (i !== ans) b.classList.add('no');
+      $('details', o.closest('.qa')).open = true;
+      upd();
+    }));
+  });
+  forms.forEach(f => {
+    const inp = $('input', f), out = $('output', f), ans = +f.dataset.ans;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = num(inp.value);
+      if (!Number.isFinite(v)) { out.className = 'no'; out.textContent = '請輸入數字，例如 -2、6276 或 5/2'; return; }
+      const ok = Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.05);
+      if (ok) f.dataset.ok = '1';
+      out.className = ok ? 'ok' : 'no';
+      out.textContent = ok ? '✓ 答對了！打開步驟對一下過程。' : '✗ 還不對。提示：' + f.dataset.hint;
+      upd();
+    });
+  });
+  const label = () => { openB.textContent = dets.every(d => d.open) ? '全部收起' : '全部展開'; };
+  openB.addEventListener('click', () => { const o = !dets.every(d => d.open); dets.forEach(d => { d.open = o; }); label(); });
+  dets.forEach(d => d.addEventListener('toggle', label));
+  resetB.addEventListener('click', () => {
+    opts.forEach(o => { delete o.dataset.res; $$('button', o).forEach(b => { b.disabled = false; b.classList.remove('ok', 'no'); }); });
+    forms.forEach(f => { delete f.dataset.ok; $('input', f).value = ''; const out = $('output', f); out.textContent = ''; out.className = ''; });
+    dets.forEach(d => { d.open = false; });
+    upd();
+  });
+  upd();
+});
+
+/* ---------- route: light up the station you are reading ---------- */
+const links = $$('.route a');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-35% 0px -60% 0px' });
+$$('.stop').forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
