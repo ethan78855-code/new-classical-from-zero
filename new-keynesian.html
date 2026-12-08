@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新凱因斯從零開始</title>
+<meta name="description" content="新凱因斯學派（HT7 後半、Froyen 12.2–12.3）的入門複習：菜單成本、效率工資與 Solow 條件、內部人－外部人、政策含意、和 RBC 的比較，附互動圖、小測驗和題庫逐題解說。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<nav class="sch" aria-label="學派"><span>學派</span><a href="index.html">新興古典</a><a href="contract.html">契約工資</a><a href="rbc.html">RBC</a><a href="new-keynesian.html" aria-current="page">新凱因斯</a></nav>
+
+<header class="hero">
+<h1>新凱因斯學派，從零開始</h1>
+<p class="lead">整章只講一件事：<b>廠商和勞工都在最適化，但調價格、調工資都有理由「不調」。價格和工資黏住 → 需求一變，產出和就業就跟著變，而且有非自願失業。</b>三個工具：菜單成本、效率工資、內部人－外部人。最後三站是<a href="#lv1">題目</a>：題庫的 4 題選擇、6 題計算，加上 Froyen 第 12 章習題，由簡到難逐題講。</p>
+<div class="sign"><span>同一件事</span>央行意外緊縮，總需求減少 10%</div>
+<div class="fork">
+ <article class="out" style="--c:var(--bl)">
+  <h3>價格可以馬上調</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"><i class="neg" style="--w:83%"></i></div><b>−10%</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"></div><b>不變</b></div>
+   <div class="bar"><span>就業 N</span><div class="trk"></div><b>不變</b></div>
+  </div>
+  <p>只有物價下降，實質的東西都沒變。</p>
+ </article>
+ <article class="out" style="--c:var(--rd)">
+  <h3>價格黏住（新凱因斯）</h3>
+  <div class="rows">
+   <div class="bar"><span>物價 P</span><div class="trk"></div><b>不變</b></div>
+   <div class="bar"><span>產出 Y</span><div class="trk"><i class="neg" style="--w:83%"></i></div><b>−10%</b></div>
+   <div class="bar"><span>就業 N</span><div class="trk"><i class="neg" style="--w:60%"></i></div><b>減少</b></div>
+  </div>
+  <p>價格不降 → 東西賣不掉 → 減產、裁員：非自願失業。</p>
+ </article>
+</div>
+<p class="s note">示意數字。價格為什麼不降？看第 2 站的菜單成本。</p>
+</header>
+
+<nav class="route" aria-label="學習路線">
+<div class="scroll"><ol>
+ <li class="g" data-g="基礎"><a href="#s1"><i>1</i><span>三個特色</span></a></li>
+ <li class="b" data-g="模型"><a href="#s2"><i>2</i><span>菜單成本</span></a></li>
+ <li class="b"><a href="#s3"><i>3</i><span>黏價的證據</span></a></li>
+ <li class="b"><a href="#s4"><i>4</i><span>效率工資</span></a></li>
+ <li class="b"><a href="#s5"><i>5</i><span>非自願失業</span></a></li>
+ <li class="b"><a href="#s6"><i>6</i><span>內部人外部人</span></a></li>
+ <li class="r" data-g="結論"><a href="#s7"><i>7</i><span>政策含意</span></a></li>
+ <li class="r"><a href="#s8"><i>8</i><span>和 RBC 比</span></a></li>
+ <li class="a" data-g="測驗"><a href="#quiz"><i>測</i><span>小測驗</span></a></li>
+ <li class="v" data-g="題目"><a href="#lv1"><i>觀</i><span>觀念題</span></a></li>
+ <li class="v"><a href="#lv2"><i>算</i><span>計算題</span></a></li>
+ <li class="v"><a href="#lv3"><i>論</i><span>申論題</span></a></li>
+</ol></div>
+</nav>
+
+<main>
+<section class="stop g" id="s1">
+ <div class="dot">1</div>
+ <div class="txt">
+  <h2>新凱因斯的三個特色</h2>
+  <p>舊凱因斯模型直接「假設」工資或價格僵固。新凱因斯想從個體最適化<b>解釋</b>：為什麼理性的廠商和勞工，會讓價格、工資黏住？</p>
+  <p class="key">新凱因斯 = 最適化的個人 ＋ 黏住的價格和工資 → 市場不一定結清。</p>
+ </div>
+ <figure class="pic">
+  <ol class="steps">
+   <li><b>產品市場不完全競爭</b><span class="s">廠商有訂價能力（獨占性競爭），自己決定價格，不是被動接受。</span></li>
+   <li><b>產品價格僵固（名目僵固）</b><span class="s">調價有成本 → 價格不常調。→ 第 2、3 站</span></li>
+   <li><b>實質僵固</b><span class="s">實質工資不隨景氣調：效率工資、內部人－外部人。→ 第 4–6 站</span></li>
+  </ol>
+ </figure>
+</section>
+
+<section class="stop b" id="s2">
+ <div class="dot">2</div>
+ <div class="txt">
+  <h2>菜單成本：調價划不划算？</h2>
+  <p>獨占性競爭的餐廳，原本訂在最適價格 P₀。原料漲價，成本從 MC₀ 升到 MC₁，新的最適價格是 P₁（令 MR = MC₁）。</p>
+  <ul>
+   <li><b>調到 P₁</b>：利潤 = α + β</li>
+   <li><b>維持 P₀</b>：利潤 = β + γ</li>
+   <li><b>調價多賺</b>：α − γ</li>
+  </ul>
+  <p>重印菜單、通知客人都要花錢（菜單成本 Z）。<b>Z &gt; α − γ 就不調</b>，價格黏住。</p>
+  <p>關鍵：α − γ 跟成本變動的<b>平方</b>成正比（這張圖是 d² ÷ 4）。小變動的好處非常小，一點點菜單成本就足以讓價格不動。</p>
+  <p class="key">調價多賺的 α − γ 小於菜單成本 → 維持原價：價格僵固是最適選擇。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="dd"><span>成本上升 d</span><input id="dd" type="range" min="0" max="28" step="2" value="12"><output id="ddo" for="dd">12</output></label>
+  <label class="sl" for="zz"><span>菜單成本 Z</span><input id="zz" type="range" min="0" max="60" step="5" value="40"><output id="zzo" for="zz">40</output></label>
+  <div class="fig"><svg id="menu" role="img" aria-label="菜單成本圖：需求線、邊際收益、兩條成本線與 α、β、γ 三塊面積"></svg></div>
+  <div class="read">
+   <div><span>調價 α + β</span><b id="rAB"></b></div>
+   <div><span>不調 β + γ</span><b id="rBG"></b></div>
+   <div><span>多賺 α − γ</span><b id="rG"></b></div>
+   <div><span>決定</span><b id="rDec"></b></div>
+  </div>
+  <p class="s note">需求 P = 100 − Y，原成本 MC₀ = 40，所以 P₀ = 70、Y₀ = 30。綠 α、藍 β、紅 γ。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s3">
+ <div class="dot">3</div>
+ <div class="txt">
+  <h2>菜單成本不只是印菜單</h2>
+  <p>Froyen 把調價的成本分成三種（右邊）。只要好處不夠大，廠商就寧可不調。</p>
+  <p>證據（Froyen 專欄 12-3）：</p>
+  <ul>
+   <li>Cecchetti：雜誌的零售價很少調，有的雜誌幾十年只調了幾次。</li>
+   <li>Blinder 訪問廠商：大約一半的廠商，一年調價不到一次。</li>
+  </ul>
+  <p class="key">調價本身有成本 → 小變動不值得調 → 價格黏住。</p>
+ </div>
+ <figure class="pic">
+  <div class="crit">
+   <div><p><b>① 管理成本</b></p><p class="s">蒐集資訊、決定新價格、通知員工和客人、跟大客戶重新談。</p></div>
+   <div><p><b>② 失去顧客好感</b></p><p class="s">成本漲而漲價，顧客能接受；因為需求多就漲價，顧客會覺得被敲竹槓 → 廠商不隨需求調價。</p></div>
+   <div><p><b>③ 寡占的價格戰</b></p><p class="s">先動價格，怕引來對手報復，大家都不敢先調。</p></div>
+  </div>
+ </figure>
+</section>
+
+<section class="stop b" id="s4">
+ <div class="dot">4</div>
+ <div class="txt">
+  <h2>效率工資：多付薪水，員工更賣力</h2>
+  <p>員工的努力 e 跟實質工資 w = W/P 有關：薪水越高越賣力，e = e(w)。（例：福特汽車把日薪提高到 5 美元。）</p>
+  <ul>
+   <li><b>防偷懶</b>：工作很好，被抓到偷懶開除損失大。</li>
+   <li><b>少離職</b>：省下招人、訓練新人的成本。</li>
+   <li><b>禮尚往來</b>：公司對我好，我也認真做。</li>
+  </ul>
+  <p>廠商要「每 1 元工資換到最多努力」，也就是 e/w 最大：從原點畫射線，<b>和曲線相切</b>的那一點。這叫 <b>Solow 條件</b>：努力對工資的彈性 = 1。</p>
+  <p class="key">Solow 條件：(de/dw) × (w/e) = 1 → 算出 w*。</p>
+ </div>
+ <figure class="pic">
+  <label class="sl" for="ww"><span>實質工資 w</span><input id="ww" type="range" min="9" max="30" step="1" value="24"><output id="wwo" for="ww">24</output></label>
+  <div class="fig"><svg id="eff" role="img" aria-label="努力函數 e(w) 和從原點出發的射線"></svg></div>
+  <div class="read">
+   <div><span>努力 e</span><b id="rE"></b></div>
+   <div><span>每元努力 e/w</span><b id="rEW"></b></div>
+   <div><span>彈性</span><b id="rEl"></b></div>
+   <div><span>建議</span><b id="rAd"></b></div>
+  </div>
+  <p class="s note">e(w) = (w − 8)<sup>0.5</sup>；虛線是最陡的射線（切點 w* = 16）。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s5">
+ <div class="dot">5</div>
+ <div class="txt">
+  <h2>效率工資 → 非自願失業</h2>
+  <p>廠商把實質工資釘在 w*，通常<b>高於</b>供需相等的工資。想工作的人比職缺多，廠商也不降薪：降了員工就不賣力。</p>
+  <p>物價變了，廠商會跟著調名目工資 W，讓 W/P 留在 w* → 就業、產出不變 → <b>只有效率工資的話，AS 是垂直的</b>。</p>
+  <p>要讓總需求影響產出，還得加上<b>菜單成本</b>（名目僵固），讓 P 黏住。</p>
+  <p class="key">效率工資解釋非自願失業；加上菜單成本，需求才影響產出。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="ewTabs" role="group" aria-label="工資怎麼定">
+   <button type="button" data-k="comp" aria-pressed="false">供需決定工資</button>
+   <button type="button" data-k="eff" aria-pressed="true">效率工資 w* = 9</button>
+  </div>
+  <div class="fig"><svg id="ew" role="img" aria-label="勞動市場：效率工資高於市場結清工資時的非自願失業"></svg></div>
+  <div class="say" id="ewSay">
+   <p data-s="comp">如果工資由供需決定：Nᵈ = Nˢ → w = 6，就業 46，想工作的人都有工作。</p>
+   <p data-s="eff">廠商把工資定在 w* = 9：只請 N₀ = 34 人，但想工作的有 N₀ˢ = 52 人 → 18 人想做卻找不到：非自願失業。</p>
+  </div>
+  <p class="s note">這張圖：Nᵈ = 70 − 4w、Nˢ = 34 + 2w。</p>
+ </figure>
+</section>
+
+<section class="stop b" id="s6">
+ <div class="dot">6</div>
+ <div class="txt">
+  <h2>內部人－外部人：失業賴著不走</h2>
+  <p><b>內部人</b>：已經在職、有工會撐腰的員工，有議價力。<b>外部人</b>：失業的人，沒有議價力。</p>
+  <p>工會只替內部人談：只要內部人都保得住工作，就把實質工資喊高，不管外部人。</p>
+  <p>衰退時有人被裁 → 變成外部人 → 內部人變少。景氣回來，工會只替剩下的人談 → 工資喊更高 → 外部人進不來。</p>
+  <p class="key">過去的失業變成現在的失業（磁滯、失業陷阱）：解釋 1980 年代後歐洲的失業為什麼一直降不下來。</p>
+ </div>
+ <figure class="pic">
+  <div class="tabs" id="ioTabs" role="group" aria-label="景氣三階段">
+   <button type="button" data-k="boom" aria-pressed="false">景氣好</button>
+   <button type="button" data-k="bust" aria-pressed="false">衰退</button>
+   <button type="button" data-k="rec" aria-pressed="true">復甦</button>
+  </div>
+  <div class="ppl" id="ppl" aria-hidden="true"></div>
+  <div class="lg"><span><i style="--c:var(--bl)"></i>內部人（1 格 = 1 萬人）</span><span><i style="--c:var(--mute)"></i>外部人</span><span><i style="--c:var(--rd)"></i>復甦後還是失業</span></div>
+  <div class="read">
+   <div><span>內部人</span><b id="rIn"></b></div>
+   <div><span>外部人</span><b id="rOut"></b></div>
+   <div><span>工會要的工資</span><b id="rWage"></b></div>
+   <div><span>失業</span><b id="rU"></b></div>
+  </div>
+  <div class="say" id="ioSay">
+   <p data-s="boom">例：某產業 20 萬名工會會員都有工作，工會照這 20 萬人談工資。</p>
+   <p data-s="bust">衰退，裁掉 4 萬人 → 他們變成外部人，退出談判。內部人剩 16 萬。</p>
+   <p data-s="rec">需求回來了，但工會只替 16 萬名內部人談 → 喊出更高的實質工資，廠商就不多請人 → 那 4 萬人回不來。</p>
+  </div>
+ </figure>
+</section>
+
+<section class="stop r" id="s7">
+ <div class="dot">7</div>
+ <div class="txt">
+  <h2>政策：穩定景氣有用</h2>
+  <ul>
+   <li><b>有角色</b>：價格黏住 → 總需求變動會改變產出 → 用政策抵銷需求的波動有用。</li>
+   <li><b>不對稱</b>：需求增加時，廠商比較會漲價；需求減少時，價格黏住、產量下降 → 救衰退比壓過熱更重要。</li>
+   <li><b>要看預期</b>：訂價的人會看未來，政策要讓人相信。</li>
+   <li><b>衰退代價大</b>：磁滯讓失業賴著不走 → 越早處理越好。</li>
+  </ul>
+  <p class="key">新凱因斯：衰退有代價，需求面的穩定政策有用。</p>
+ </div>
+ <figure class="pic">
+  <h3>同一個意外緊縮，三派怎麼看</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>產出會變嗎</th><th>政府該做什麼</th></tr></thead>
+   <tbody>
+    <tr><th>新興古典</th><td>意外的才變，很快恢復</td><td>照規則，別突襲</td></tr>
+    <tr><th>RBC</th><td>不變：貨幣只影響物價</td><td>不必穩定</td></tr>
+    <tr><th>新凱因斯</th><td>會變：價格黏住，可能拖很久</td><td>用政策把需求補回來</td></tr>
+   </tbody>
+  </table></div>
+ </figure>
+</section>
+
+<section class="stop r" id="s8">
+ <div class="dot">8</div>
+ <div class="txt">
+  <h2>總結：新凱因斯 vs RBC</h2>
+  <p>新凱因斯屬於<b>凱因斯傳統</b>：有非自願失業、衰退代價大、需求面政策能穩定經濟。它是替凱因斯補上個體基礎，不是推翻它。</p>
+  <p>兩派其實越來越像：都用個人最適化的模型；新凱因斯再加一點僵固（常是菜單成本）。</p>
+  <p class="key">新凱因斯：個人最適化 ✓，市場不一定結清。</p>
+ </div>
+ <figure class="pic">
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>RBC</th><th>新凱因斯</th></tr></thead>
+   <tbody>
+    <tr><th>個人最適化</th><td>是</td><td>是</td></tr>
+    <tr><th>市場結清</th><td>隨時結清</td><td>不一定（價格、工資黏住）</td></tr>
+    <tr><th>需求衝擊</th><td>不影響產出</td><td>會影響產出（因為僵固）</td></tr>
+    <tr><th>失業</th><td>自願</td><td>有非自願失業</td></tr>
+    <tr><th>穩定政策</th><td>不需要</td><td>有用</td></tr>
+   </tbody>
+  </table></div>
+ </figure>
+</section>
+
+<section class="stop a" id="quiz">
+ <div class="dot">測</div>
+ <div class="txt wide">
+  <h2>暖身：6 題小測驗</h2>
+  <p><span id="score">每題點一個答案</span>　<button type="button" class="btn ghost" id="redo">重做</button></p>
+ </div>
+ <div class="quiz wide">
+  <div class="q" data-a="2"><p>1. 下面哪一個「不是」新凱因斯的特色？</p><div class="opts"><button type="button">產品市場不完全競爭</button><button type="button">價格僵固</button><button type="button">市場隨時結清</button></div><p class="why" hidden>市場隨時結清是新興古典和 RBC 的假設；新凱因斯認為不一定結清。</p></div>
+  <div class="q" data-a="1"><p>2. 調價多賺 α − γ = 9，菜單成本 Z = 19，廠商會？</p><div class="opts"><button type="button">調價</button><button type="button">維持原價</button></div><p class="why" hidden>9 &lt; 19：調價划不來，價格黏住。</p></div>
+  <div class="q" data-a="1"><p>3. Solow 條件：努力對實質工資的彈性等於？</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">無限大</button></div><p class="why" hidden>彈性 = 1 時 e/w 最大：每 1 元工資換到最多努力。</p></div>
+  <div class="q" data-a="0"><p>4. 有失業者願意領低薪，廠商為什麼還是不降薪？</p><div class="opts"><button type="button">降薪會讓員工偷懶、離職</button><button type="button">法律規定不能降</button></div><p class="why" hidden>效率工資：降薪省下的錢，比努力下降的損失少。</p></div>
+  <div class="q" data-a="1"><p>5. 只有效率工資（沒有菜單成本），AS 是？</p><div class="opts"><button type="button">水平</button><button type="button">垂直</button><button type="button">正斜率</button></div><p class="why" hidden>物價變，W 同比例調，W/P 留在 w* → 就業、產出不變。</p></div>
+  <div class="q" data-a="0"><p>6. 內部人－外部人模型：衰退後失業為什麼不回來？</p><div class="opts"><button type="button">內部人變少，只替自己談高工資</button><button type="button">外部人不想工作</button></div><p class="why" hidden>外部人想工作，但沒有議價力；工會只顧內部人。</p></div>
+ </div>
+</section>
+
+<section class="stop v" id="lv1">
+ <div class="dot">觀</div>
+ <div class="txt wide">
+  <h2>題目第 1 級：觀念題</h2>
+  <p>題庫裡新凱因斯的題目，由簡到難分三級。選擇題先選再看解說；申論題先想 3 個重點，再打開對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 2</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q1">
+   <div class="qm"><b>1</b><span>題庫選擇 13</span><a href="#s2">複習第 2 站</a></div>
+   <p class="qt">HT7 圖 1 的菜單成本模型：成本上漲（AC₀ → AC₁）時，廠商選擇「維持原價 P₀」的條件是？</p>
+   <div class="opts" data-a="0">
+    <button type="button">A　菜單成本大於調價多賺的 α − γ</button>
+    <button type="button">B　菜單成本小於 α − γ</button>
+    <button type="button">C　廠商在完全競爭市場，面對水平的需求線</button>
+    <button type="button">D　調價後的利潤 α + β 等於 0</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 A。</b>調價利潤 α + β，不調價 β + γ，調價多賺 α − γ。要付 Z 才能調 → Z &gt; α − γ 就不調。</p>
+    <ul class="ex">
+     <li><b>B</b> 這時調價比較划算。</li>
+     <li><b>C</b> 完全競爭的廠商沒有訂價能力，談不上調不調價。</li>
+     <li><b>D</b> 和「比較兩種利潤」無關。</li>
+    </ul>
+    <p class="key">Z &gt; α − γ → 價格黏住。</p>
+   </details>
+  </article>
+  <article class="qa" id="q2">
+   <div class="qm"><b>2</b><span>題庫選擇 14</span><a href="#s4">複習第 4 站</a></div>
+   <p class="qt">依效率工資模型的 Solow 條件，廠商會把實質工資 (W/P)* 定在哪裡？</p>
+   <div class="opts" data-a="1">
+    <button type="button">A　勞動需求和供給的交點（市場結清工資）</button>
+    <button type="button">B　努力對實質工資的彈性 = 1 的地方，也就是 e/(W/P) 最大</button>
+    <button type="button">C　勞工邊際生產力 = 0 的地方</button>
+    <button type="button">D　名目工資 = 法定最低工資的地方</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 B。</b>彈性 = 1 ⇔ 從原點的射線和 e 曲線相切 ⇔ 每 1 元工資換到最多努力。</p>
+    <ul class="ex">
+     <li><b>A</b> 那是競爭市場的工資；效率工資通常比它高。</li>
+     <li><b>C、D</b> 和這個模型無關。</li>
+    </ul>
+    <p class="key">Solow 條件：彈性 = 1，e/w 最大。</p>
+   </details>
+  </article>
+  <article class="qa" id="q3">
+   <div class="qm"><b>3</b><span>Froyen 申論 5</span><a href="#s3">複習第 3 站</a></div>
+   <p class="qt">菜單成本有哪幾種？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>管理成本</b>：蒐集資訊、決定新價格、通知員工和客人、跟客戶談。</li>
+     <li><b>失去顧客好感</b>：顧客能接受成本漲而漲價，不能接受需求多就漲價 → 不隨需求調價。</li>
+     <li><b>寡占的價格戰</b>：先調價怕對手報復。</li>
+     <li><b>證據</b>：雜誌售價很少調（Cecchetti）；約一半廠商一年調價不到一次（Blinder）。</li>
+    </ul>
+    <p class="key">調價有成本 → 小變動不調 → 價格黏住。</p>
+   </details>
+  </article>
+  <article class="qa" id="q4">
+   <div class="qm"><b>4</b><span>Froyen 申論 8</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">新凱因斯模型裡：(a) 個人有沒有最適化？(b) 市場有沒有結清？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>(a) 有</b>：廠商追求利潤最大（比較調價好處和菜單成本、選效率工資），勞工也最適化。</li>
+     <li><b>(b) 不一定</b>：價格黏住 → 產品市場不會馬上結清；效率工資、內部人－外部人 → 勞動市場有超額供給（非自願失業）。</li>
+     <li><b>對照 RBC</b>：RBC 兩個都是「是」；新凱因斯只有 (a) 是。</li>
+    </ul>
+    <p class="key">最適化 ✓，市場不一定結清。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v" id="lv2">
+ <div class="dot">算</div>
+ <div class="txt wide">
+  <h2>第 2 級：計算題</h2>
+  <p>題庫的計算有兩種：效率工資和菜單成本。先自己算、填答案，卡住再看步驟。</p>
+  <ul class="box tips">
+   <li><b>招式 1</b>　非自願失業：把 w* 分別代入 Nˢ 和 Nᵈ，相減。</li>
+   <li><b>招式 2</b>　Solow 條件：e = (w − m)<sup>β</sup> → βw ÷ (w − m) = 1 → w* = m ÷ (1 − β)。</li>
+   <li><b>招式 3</b>　菜單成本：MR = MC₁ 求 Y₁、P₁ → 比較 (P₁ − MC₁)Y₁ 和 (P₀ − MC₁)Y₀ → 差就是 α − γ。</li>
+  </ul>
+  <p class="s">「原題」連結可以到原網站做同一題。</p>
+  <div class="qbar"><output class="qsc">答對 0 / 6（計算題）</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q5">
+   <div class="qm"><b>5</b><span>計算・效率工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#effwage-100E" target="_blank" rel="noopener">原題 #effwage-100E ↗</a></div>
+   <p class="qt">廠商依 Solow 條件把效率實質工資定在 w* = 9。求這個市場的非自願失業 N₀ˢ − N₀。</p>
+   <span class="f">Nᵈ = 78 − 4(W/P)<br>Nˢ = 36 + 2(W/P)<br>w* = 9</span>
+   <form class="chk" data-ans="12" data-hint="把 w* = 9 分別代入 Nᵈ 和 Nˢ，再相減。"><input aria-label="第 5 題的答案" placeholder="失業 = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>廠商只請 Nᵈ 那麼多人</b><span class="f">N₀ = 78 − 4 × 9 = 78 − 36 = 42</span></li>
+     <li><b>想工作的人有 Nˢ 那麼多</b><span class="f">N₀ˢ = 36 + 2 × 9 = 36 + 18 = 54</span></li>
+     <li><b>相減</b><span class="f">54 − 42 = 12</span></li>
+    </ol>
+    <p class="ans">非自願失業 = 12</p>
+    <p class="s">對照：供需相等時 78 − 4w = 36 + 2w → w = 7。w* = 9 比它高，才會有失業。</p>
+    <p class="key">效率工資高於結清工資 → 超額供給 = 非自願失業。</p>
+   </details>
+  </article>
+  <article class="qa" id="q6">
+   <div class="qm"><b>6</b><span>計算・菜單成本</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#menu-101A" target="_blank" rel="noopener">原題 #menu-101A ↗</a></div>
+   <p class="qt">獨占性競爭餐廳，原料上漲使成本由 MC₀ = 40 升到 MC₁ = 54。求調價到新最適價格 P₁，比維持原價 P₀ 多賺的 α − γ。</p>
+   <span class="f">需求 P = 140 − Y，MR = 140 − 2Y<br>MC₀ = 40 → P₀ = 90，Y₀ = 50<br>MC₁ = 54</span>
+   <form class="chk" data-ans="49" data-hint="令 MR = MC₁ 求 Y₁、P₁；再比較 (P₁ − MC₁)Y₁ 和 (P₀ − MC₁)Y₀。"><input aria-label="第 6 題的答案" placeholder="α − γ = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>新最適點：MR = MC₁</b><span class="f">140 − 2Y₁ = 54 → Y₁ = 43<br>P₁ = 140 − 43 = 97</span></li>
+     <li><b>調價的利潤 α + β</b><span class="f">(97 − 54) × 43 = 43 × 43 = 1849</span></li>
+     <li><b>不調價的利潤 β + γ</b><span class="s">價格還是 90，客人照樣買 50 份，但成本已經是 54。</span><span class="f">(90 − 54) × 50 = 36 × 50 = 1800</span></li>
+     <li><b>相減</b><span class="f">α − γ = 1849 − 1800 = 49</span></li>
+    </ol>
+    <p class="ans">α − γ = 49</p>
+    <p class="s">快速對答案（需求斜率 −1 時）：多賺 = (ΔMC)² ÷ 4 = 14² ÷ 4 = 196 ÷ 4 = 49 ✓</p>
+    <p class="key">菜單成本 Z &gt; 49 → 維持 P₀ = 90 不動。</p>
+   </details>
+  </article>
+  <article class="qa" id="q7">
+   <div class="qm"><b>7</b><span>計算・效率工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#effwage-1004" target="_blank" rel="noopener">原題 #effwage-1004 ↗</a></div>
+   <p class="qt">努力函數 e(w) = (w − 6)<sup>0.5</sup>（w = W/P &gt; 6）。依 Solow 條件，廠商的最適實質工資 w* 是多少？</p>
+   <span class="f">e(w) = (w − 6)<sup>0.5</sup><br>Solow 條件：(de/dw) × (w/e) = 1</span>
+   <form class="chk" data-ans="12" data-hint="先微分 e′(w)，代入 e′(w) × w ÷ e(w) = 1，次方會約掉。"><input aria-label="第 7 題的答案" placeholder="w* = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>微分</b><span class="f">e′(w) = 0.5(w − 6)<sup>−0.5</sup></span></li>
+     <li><b>代入 Solow 條件</b><span class="f">0.5(w − 6)<sup>−0.5</sup> × w ÷ (w − 6)<sup>0.5</sup> = 0.5w ÷ (w − 6)</span><span class="s">(w − 6)<sup>−0.5</sup> ÷ (w − 6)<sup>0.5</sup> = (w − 6)<sup>−1</sup>：次方相減。</span></li>
+     <li><b>令它 = 1</b><span class="f">0.5w = w − 6 → 0.5w = 6 → w = 12</span></li>
+    </ol>
+    <p class="ans">w* = 12</p>
+    <p class="s">快速公式：e = (w − m)<sup>β</sup> → w* = m ÷ (1 − β) = 6 ÷ 0.5 = 12 ✓</p>
+    <p class="key">彈性 = 1 的點，就是射線和曲線相切的地方。</p>
+   </details>
+  </article>
+  <article class="qa" id="q8">
+   <div class="qm"><b>8</b><span>計算・菜單成本</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#menu-1047" target="_blank" rel="noopener">原題 #menu-1047 ↗</a></div>
+   <p class="qt">成本由 MC₀ = 30 升到 MC₁ = 36，重印菜單和通知客人的菜單成本 Z = 19。求「調價並付菜單成本」減「不調價」的利潤差 (α − γ) − Z。</p>
+   <span class="f">需求 P = 100 − Y，MR = 100 − 2Y<br>MC₀ = 30 → P₀ = 65，Y₀ = 35<br>MC₁ = 36，Z = 19</span>
+   <form class="chk" data-ans="-10" data-hint="先算 α − γ，再減 Z；負數代表不該調價。"><input aria-label="第 8 題的答案" placeholder="(α − γ) − Z = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>新最適點</b><span class="f">100 − 2Y₁ = 36 → Y₁ = 32，P₁ = 68</span></li>
+     <li><b>調價的利潤</b><span class="f">(68 − 36) × 32 = 32 × 32 = 1024</span></li>
+     <li><b>不調價的利潤</b><span class="f">(65 − 36) × 35 = 29 × 35 = 1015</span></li>
+     <li><b>多賺的，再扣菜單成本</b><span class="f">α − γ = 1024 − 1015 = 9<br>9 − 19 = −10</span></li>
+    </ol>
+    <p class="ans">(α − γ) − Z = −10 → 維持原價</p>
+    <p class="s">快速對答案：6² ÷ 4 = 9 ✓</p>
+    <p class="key">成本只漲一點 → 調價好處很小 → 菜單成本就讓價格不動。</p>
+   </details>
+  </article>
+  <article class="qa" id="q9">
+   <div class="qm"><b>9</b><span>計算・效率工資</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#effwage-102C" target="_blank" rel="noopener">原題 #effwage-102C ↗</a></div>
+   <p class="qt">努力函數 e(w) = (w − 12)<sup>0.4</sup>（w &gt; 12）。依 Solow 條件求最適實質工資 w*。</p>
+   <span class="f">e(w) = (w − 12)<sup>0.4</sup><br>Solow 條件：(de/dw) × (w/e) = 1</span>
+   <form class="chk" data-ans="20" data-hint="e′(w) = 0.4(w − 12)^−0.6，代入 e′ × w ÷ e = 1。"><input aria-label="第 9 題的答案" placeholder="w* = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>微分</b><span class="f">e′(w) = 0.4(w − 12)<sup>−0.6</sup></span></li>
+     <li><b>代入 Solow 條件</b><span class="f">0.4(w − 12)<sup>−0.6</sup> × w ÷ (w − 12)<sup>0.4</sup> = 0.4w ÷ (w − 12)</span></li>
+     <li><b>令它 = 1</b><span class="f">0.4w = w − 12 → 0.6w = 12 → w = 20</span></li>
+    </ol>
+    <p class="ans">w* = 20</p>
+    <p class="s">快速公式：12 ÷ (1 − 0.4) = 12 ÷ 0.6 = 20 ✓</p>
+    <p class="key">指數 −0.6 − 0.4 = −1，所以一定會約成一次式。</p>
+   </details>
+  </article>
+  <article class="qa" id="q10">
+   <div class="qm"><b>10</b><span>計算・菜單成本</span><a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html#menu-1002" target="_blank" rel="noopener">原題 #menu-1002 ↗</a></div>
+   <p class="qt">成本由 MC₀ = 30 升到 MC₁ = 40，菜單成本 Z = 17。求 (α − γ) − Z，並判斷要不要調價。</p>
+   <span class="f">需求 P = 120 − Y，MR = 120 − 2Y<br>MC₀ = 30 → P₀ = 75，Y₀ = 45<br>MC₁ = 40，Z = 17</span>
+   <form class="chk" data-ans="8" data-hint="同第 8 題：先算 α − γ，再減 Z。"><input aria-label="第 10 題的答案" placeholder="(α − γ) − Z = ?" autocomplete="off"><button type="submit" class="btn">對答案</button><output></output></form>
+   <details><summary>看步驟</summary>
+    <ol class="steps">
+     <li><b>新最適點</b><span class="f">120 − 2Y₁ = 40 → Y₁ = 40，P₁ = 80</span></li>
+     <li><b>調價的利潤</b><span class="f">(80 − 40) × 40 = 1600</span></li>
+     <li><b>不調價的利潤</b><span class="f">(75 − 40) × 45 = 35 × 45 = 1575</span></li>
+     <li><b>多賺的，再扣菜單成本</b><span class="f">α − γ = 1600 − 1575 = 25<br>25 − 17 = 8</span></li>
+    </ol>
+    <p class="ans">(α − γ) − Z = 8 → 調價到 P₁ = 80</p>
+    <p class="s">快速對答案：10² ÷ 4 = 25 ✓</p>
+    <p class="key">成本變動大 → 好處（平方）變大 → 超過菜單成本就調價。</p>
+   </details>
+  </article>
+ </div>
+</section>
+
+<section class="stop v end" id="lv3">
+ <div class="dot">論</div>
+ <div class="txt wide">
+  <h2>第 3 級：申論題</h2>
+  <p>不用寫很長：寫 3 個重點，最後一句結論。先自己想，再打開「得分重點」對照。</p>
+  <div class="qbar"><output class="qsc">選擇題答對 0 / 2</output><button type="button" class="btn ghost" data-open>全部展開</button><button type="button" class="btn ghost" data-reset>重做這級</button></div>
+ </div>
+ <div class="qgrid wide">
+  <article class="qa" id="q11">
+   <div class="qm"><b>11</b><span>題庫選擇 15</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">「只有效率工資」（還沒加菜單成本）的模型，AS 是什麼形狀？為什麼還要加菜單成本？</p>
+   <div class="opts" data-a="2">
+    <button type="button">A　水平線；不用加</button>
+    <button type="button">B　正斜率；菜單成本只是輔助</button>
+    <button type="button">C　垂直線：物價變時廠商同比例調 W，讓 W/P 留在 w*；加上菜單成本讓 P 黏住，需求下降才會讓產出下降</button>
+    <button type="button">D　負斜率；物價越高產出越低</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 C。</b>效率工資只讓「實質工資」僵固：P 漲，W 也同比例漲，W/P、N、Y 都不變 → AS 垂直。要有名目僵固（菜單成本）讓 P 不動，需求變動才會改變產出。</p>
+    <ul class="ex">
+     <li><b>A、B</b> 純效率工資不會讓產出隨物價變。</li>
+     <li><b>D</b> 沒有這種說法。</li>
+    </ul>
+    <p class="key">實質僵固（效率工資）＋名目僵固（菜單成本）→ 需求影響產出。</p>
+   </details>
+  </article>
+  <article class="qa" id="q12">
+   <div class="qm"><b>12</b><span>題庫選擇 16</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">內部人－外部人模型怎麼解釋 1980 年代後歐洲的失業磁滯？</p>
+   <div class="opts" data-a="0">
+    <button type="button">A　衰退時部分內部人被裁、變成外部人；復甦後剩下較少的內部人談出更高的實質工資，就業卡在低檔</button>
+    <button type="button">B　外部人加入工會壓低工資，造成過度就業</button>
+    <button type="button">C　工會只在衰退時要求降薪</button>
+    <button type="button">D　政府一直調降失業給付，使失業率上升</button>
+   </div>
+   <details><summary>看解說</summary>
+    <p><b>答案 A。</b>內部人只顧自己的工作。衰退讓內部人變少（例如 20 萬 → 16 萬），復甦時工會只替 16 萬人談 → 工資喊更高 → 外部人進不來。</p>
+    <ul class="ex">
+     <li><b>B</b> 外部人沒有議價力，進不了談判。</li>
+     <li><b>C</b> 工會不會主動降薪。</li>
+     <li><b>D</b> 不是這個模型的說法。</li>
+    </ul>
+    <p class="key">內部人變少 → 工資喊更高 → 失業賴著不走。</p>
+   </details>
+  </article>
+  <article class="qa" id="q13">
+   <div class="qm"><b>13</b><span>Froyen 申論 6</span><a href="#s5">複習第 5 站</a></div>
+   <p class="qt">同樣技能的工人，在不同產業的薪水差很多。這符合競爭的勞動市場嗎？符合效率工資模型嗎？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>競爭市場</b>：同樣的人應該拿同樣的工資（低薪的人會跑去高薪產業，直到拉平）→ 不符合。</li>
+     <li><b>效率工資</b>：各產業監督難易、離職成本、訓練成本不同 → 各自的 w* 不同 → 差距可以一直存在 → 符合。</li>
+     <li>高薪產業的工作大家搶，但廠商不降薪 → 有人排隊等（非自願失業）。</li>
+    </ul>
+    <p class="key">同工不同酬，是效率工資的證據。</p>
+   </details>
+  </article>
+  <article class="qa" id="q14">
+   <div class="qm"><b>14</b><span>Froyen 申論 7</span><a href="#s6">複習第 6 站</a></div>
+   <p class="qt">用內部人－外部人模型，說明 1980 年代後歐洲的失業為什麼一直很高。</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li>內部人（在職、工會）有議價力，外部人（失業者）沒有。</li>
+     <li>工會只替內部人談：內部人保得住工作，就把實質工資喊高。</li>
+     <li>衰退裁員 → 內部人變少（例：20 萬 → 16 萬）。</li>
+     <li>復甦時只替 16 萬人談 → 工資喊更高 → 外部人進不來 → 失業回不去（磁滯、失業陷阱）。</li>
+     <li>歐洲工會力量強，所以特別明顯。</li>
+    </ul>
+    <p class="key">過去的失業變成現在的失業。</p>
+   </details>
+  </article>
+  <article class="qa" id="q15">
+   <div class="qm"><b>15</b><span>Froyen 申論 9</span><a href="#s8">複習第 8 站</a></div>
+   <p class="qt">新凱因斯模型和第 5–8 章的凱因斯模型是什麼關係？</p>
+   <details><summary>看得分重點</summary>
+    <ul class="ex">
+     <li><b>同一個傳統</b>：有非自願失業、衰退代價大、需求面政策能穩定經濟。</li>
+     <li><b>差別</b>：舊模型直接假設工資、價格僵固；新凱因斯用最適化解釋為什麼僵固（菜單成本、效率工資、內部人－外部人）。</li>
+     <li>是補強凱因斯的個體基礎，不是挑戰它的前提。</li>
+    </ul>
+    <p class="key">結論一樣，基礎更紮實。</p>
+   </details>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <p>依 HT7 講義與 Froyen 第 12 章的觀念重新寫成的簡短解說（不含講義原文）｜題目取自原網站的實戰題庫，Froyen 習題為意譯｜2026-12-09</p>
+ <p>其他學派：<a href="index.html">新興古典</a>・<a href="contract.html">契約工資</a>・<a href="rbc.html">RBC</a>｜更完整的版本：<a href="https://ethan78855-code.github.io/macro-modern-schools/new-keynesian.html">原本的新凱因斯網頁</a>・<a href="https://ethan78855-code.github.io/macro-modern-schools/practice.html">實戰題庫</a></p>
+</footer>
+
+<script src="kit.js"></script>
+<script>
+{
+const { $, $$, fmt, chart, curve, guide, point, poly, box, note, tick, tabs } = K;
+
+/* ---------- station 2: menu cost areas α, β, γ ---------- */
+const menuC = chart($('#menu'), { x: [0, 66], y: [0, 100], xl: 'Y', yl: 'P', mr: [52, 40], st: 12, paint(g, d) {
+  const mc1 = 40 + d, p1 = 70 + d / 2, y1 = 30 - d / 2;
+  const hp = v => v / 100 * g.ph, wp = v => v / 66 * g.pw;
+  let s = box(g, 0, mc1, y1, 70, 'fb') + box(g, 0, 70, y1, p1, 'fa') + box(g, y1, mc1, 30, 70, 'fc');
+  s += curve(g, y => 100 - y, 'dd', 'DD') + curve(g, y => 100 - 2 * y, 'dd dash', '') + note(g, 47, 10, 'MR', 'start', 't-dd');
+  s += curve(g, () => 40, d ? 'mc old' : 'mc', d ? 'MC₀' : 'MC');
+  if (d) s += curve(g, () => mc1, 'mc', 'MC₁');
+  if (hp(d / 2) >= 14) s += note(g, y1 / 2, 70 + d / 4, 'α');
+  if (hp(70 - mc1) >= 14) s += note(g, y1 / 2, (mc1 + 70) / 2, 'β');
+  if (wp(d / 2) >= 12 && hp(70 - mc1) >= 14) s += note(g, y1 + d / 4, (mc1 + 70) / 2, 'γ');
+  s += guide(g, 30, 70) + point(g, 30, 70, 'A', { old: !!d, dx: 10, dy: -8 });
+  tick(g, 'x', 30, 'Y₀'); tick(g, 'y', 70, 'P₀');
+  if (d) {
+    s += guide(g, y1, p1) + point(g, y1, p1, 'B', { dx: 10, dy: -8 });
+    tick(g, 'x', y1, 'Y₁'); tick(g, 'y', p1, 'P₁');
+  }
+  return s;
+}});
+const dIn = $('#dd'), zIn = $('#zz');
+const mUpd = () => {
+  const d = +dIn.value, z = +zIn.value, mc1 = 40 + d, p1 = 70 + d / 2, y1 = 30 - d / 2;
+  const ab = (p1 - mc1) * y1, bg = (70 - mc1) * 30, gain = ab - bg;
+  $('#ddo').textContent = d;
+  $('#zzo').textContent = z;
+  menuC.set(d);
+  $('#rAB').textContent = fmt(ab);
+  $('#rBG').textContent = fmt(bg);
+  $('#rG').textContent = fmt(gain);
+  $('#rDec').textContent = gain > z ? '調價' : gain < z ? '維持原價' : '都可以';
+};
+dIn.addEventListener('input', mUpd);
+zIn.addEventListener('input', mUpd);
+mUpd();
+
+/* ---------- station 4: effort per dollar, the Solow condition ---------- */
+const eF = w => w <= 8 ? 0 : Math.sqrt(w - 8);
+const effC = chart($('#eff'), { x: [0, 32], y: [0, 5], xl: 'w', yl: 'e', mr: [44, 36], st: 24, paint(g, w) {
+  const e = eF(w);
+  let s = poly(g, [[0, 0], [32, 32 * eF(16) / 16]], 'ray dash old') + poly(g, [[0, 0], [32, 32 * e / w]], 'ray') + curve(g, eF, 'ee', 'e(w)');
+  s += guide(g, w, e) + point(g, w, e, '');
+  tick(g, 'x', w, String(w));
+  if (w !== 16) tick(g, 'x', 16, 'w*', true);
+  tick(g, 'y', e, fmt(e));
+  return s;
+}});
+const wIn = $('#ww');
+const wUpd = () => {
+  const w = +wIn.value, e = eF(w), el = 0.5 * w / (w - 8);
+  $('#wwo').textContent = w;
+  effC.set(w);
+  $('#rE').textContent = fmt(e);
+  $('#rEW').textContent = (e / w).toFixed(3);
+  $('#rEl').textContent = fmt(el);
+  $('#rAd').textContent = Math.abs(el - 1) < 0.005 ? '剛好 w*' : el > 1 ? '加薪划算' : '減薪划算';
+};
+wIn.addEventListener('input', wUpd);
+wUpd();
+
+/* ---------- station 5: efficiency wage above market clearing ---------- */
+const ewC = chart($('#ew'), { x: [20, 66], y: [0, 14], xl: 'N', yl: 'W/P', mr: [48, 36], st: 'eff', paint(g, k) {
+  let s = curve(g, n => (70 - n) / 4, 'nd', 'Nᵈ') + curve(g, n => (n - 34) / 2, 'ns', 'Nˢ');
+  if (k === 'comp') {
+    s += guide(g, 46, 6) + point(g, 46, 6, 'E', { dx: 0, dy: -12, a: 'middle' });
+    tick(g, 'x', 46, '46'); tick(g, 'y', 6, '6');
+  } else {
+    s += curve(g, () => 9, 'as dash', 'w*') + guide(g, 34, 9, false, true) + guide(g, 52, 9, false, true) + poly(g, [[34, 9], [52, 9]], 'mc');
+    s += point(g, 34, 9, '') + point(g, 52, 9, '') + note(g, 43, 10.6, '非自願失業 18');
+    tick(g, 'x', 34, 'N₀'); tick(g, 'x', 52, 'N₀ˢ'); tick(g, 'y', 9, '9'); tick(g, 'y', 6, '6', true);
+  }
+  return s;
+}});
+tabs($('#ewTabs'), ewC, $('#ewSay'))('eff');
+
+/* ---------- station 6: insiders shrink, outsiders stay out ---------- */
+const ppl = $('#ppl');
+ppl.innerHTML = '<i></i>'.repeat(20);
+const cells = $$('i', ppl);
+const IO = { boom: ['20 萬', '0', '一般', '低'], bust: ['16 萬', '4 萬', '一般', '升高'], rec: ['16 萬', '4 萬', '更高', '還是高'] };
+tabs($('#ioTabs'), null, $('#ioSay'), k => {
+  cells.forEach((c, i) => { c.className = k !== 'boom' && i >= 16 ? (k === 'rec' ? 'out st' : 'out') : ''; });
+  ['rIn', 'rOut', 'rWage', 'rU'].forEach((id, j) => { $('#' + id).textContent = IO[k][j]; });
+})('rec');
+}
+</script>
+</body>
+</html>
